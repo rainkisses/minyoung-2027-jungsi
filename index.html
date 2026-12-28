@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0F2742">
+<meta name="theme-color" content="#0F172A">
 <title>민영 2027 정시 지원 전략</title>
 <meta name="description" content="화공·생명·소재 중심 · 2027 공식 변표 환산 결과 &amp; 군별 추천 조합">
 <link rel="canonical" href="https://rainkisses.github.io/minyoung-2027-jungsi/">
@@ -37,26 +37,27 @@
 
 <style>
   :root {
-    --bg: #F2F5F9;
+    --canvas: #F8F9FB;
     --card: #FFFFFF;
-    --ink: #13253B;
-    --ink2: #384B5F;
-    --muted: #65778A;
-    --line: #E1E8F0;
-    --soft: #EDF3FA;
-    --navy-900: #0F2340;
-    --navy-800: #16324F;
-    --accent: #1F5C93;
-    --accent-ink: #17446F;
-    --gold: #F2B84B;
-    --mark: #D99A1E;
-    --radius: 22px;
+    --ink: #111827;
+    --ink2: #374151;
+    --slate: #4B5563;
+    --muted: #6B7280;
+    --faint: #9CA3AF;
+    --line: #ECEEF2;
+    --line-strong: #E5E7EB;
+    --navy: #0F172A;
+    --navy-accent: #1E3A5F;
+    --cobalt: #2563EB;
+    --bar: #94A3B8;
+    --track: #EEF2F6;
+    --amber: #B45309;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--canvas);
     color: var(--ink);
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
       "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
@@ -64,79 +65,59 @@
     line-height: 1.62;
     letter-spacing: -.01em;
     word-break: keep-all;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   h1, h2, h3, p, ul, ol { margin: 0; }
   button { font: inherit; color: inherit; }
   a { color: inherit; }
-  .num, .score, .cut, .stat strong, .val, .v { font-variant-numeric: tabular-nums; }
+  .num, .score, .cut, .stat strong, .val, .v, .u, .d, .k { font-variant-numeric: tabular-nums; }
+  .nb { white-space: nowrap; }
 
   /* ── Hero ─────────────────────────────── */
   .hero {
-    position: relative;
-    overflow: hidden;
+    background: var(--navy);
     color: #fff;
-    background: linear-gradient(155deg, #1A416B 0%, #102846 56%, #0B1C31 100%);
-    border-radius: 0 0 30px 30px;
-    box-shadow: 0 10px 30px rgba(15, 35, 64, .16);
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    right: -90px; top: -110px;
-    width: 300px; height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(242, 184, 75, .30), rgba(242, 184, 75, 0) 68%);
-    pointer-events: none;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    left: -60px; bottom: -140px;
-    width: 260px; height: 260px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(120, 180, 240, .20), rgba(120, 180, 240, 0) 70%);
-    pointer-events: none;
   }
   .hero-in {
-    position: relative;
-    z-index: 1;
-    max-width: 860px;
+    max-width: 820px;
     margin: 0 auto;
-    padding: 38px 20px 30px;
+    padding: 40px 20px 30px;
   }
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .10em;
-    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: #94A3B8;
   }
   .eyebrow::before {
     content: "";
-    width: 18px; height: 2px;
+    width: 16px;
+    height: 1.5px;
     border-radius: 2px;
-    background: var(--gold);
+    background: #64748B;
   }
   h1 {
     margin-top: 12px;
-    font-size: clamp(29px, 8.2vw, 44px);
-    line-height: 1.22;
+    font-size: clamp(28px, 8.2vw, 42px);
+    line-height: 1.2;
     letter-spacing: -.035em;
     font-weight: 800;
+    color: #fff;
   }
-  h1 em { font-style: normal; color: #FFD98A; }
+  h1 em { font-style: normal; color: #CBD5E1; }
   .lede {
     margin-top: 12px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.6;
-    color: #C9DDF0;
-    max-width: 30em;
+    color: #CBD5E1;
+    max-width: 32em;
   }
   .hero-chips {
     list-style: none;
@@ -149,40 +130,38 @@
   .hero-chips li {
     padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .10);
-    border: 1px solid rgba(255, 255, 255, .17);
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .14);
     font-size: 12px;
-    font-weight: 600;
-    color: #DCE9F6;
+    font-weight: 500;
+    color: #CBD5E1;
   }
-  .hero-chips strong { color: #fff; font-weight: 800; }
+  .hero-chips strong { color: #fff; font-weight: 600; }
   .btn-copy {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
-    margin-top: 20px;
-    padding: 14px 18px;
+    margin-top: 22px;
+    padding: 13px 18px;
     border: 0;
-    border-radius: 15px;
+    border-radius: 12px;
     cursor: pointer;
-    font-size: 14.5px;
-    font-weight: 800;
+    font-size: 14px;
+    font-weight: 600;
     letter-spacing: -.01em;
     background: #fff;
-    color: var(--navy-900);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, .20);
-    transition: transform .12s ease, box-shadow .12s ease;
+    color: var(--navy);
+    transition: opacity .12s ease;
     -webkit-tap-highlight-color: transparent;
   }
-  .btn-copy:active { transform: scale(.985); }
-  .btn-copy svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .btn-copy:active { opacity: .85; }
+  .btn-copy svg { width: 17px; height: 17px; flex: 0 0 auto; }
   .btn-copy.ghost {
     background: #fff;
-    color: var(--navy-900);
-    border: 1px solid var(--line);
-    box-shadow: none;
+    color: var(--ink);
+    border: 1px solid #D9DDE3;
     margin-top: 0;
   }
 
@@ -191,17 +170,17 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(242, 245, 249, .88);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: 1px solid rgba(225, 232, 240, .9);
+    background: rgba(248, 249, 251, .92);
+    -webkit-backdrop-filter: saturate(1.2) blur(12px);
+    backdrop-filter: saturate(1.2) blur(12px);
+    border-bottom: 1px solid var(--line);
   }
   .nav-in {
-    max-width: 860px;
+    max-width: 820px;
     margin: 0 auto;
     display: flex;
-    gap: 6px;
-    padding: 9px 14px;
+    gap: 2px;
+    padding: 0 10px;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -209,603 +188,572 @@
   .nav-in::-webkit-scrollbar { display: none; }
   .nav a {
     flex: 0 0 auto;
-    padding: 7px 11px;
-    border-radius: 999px;
+    padding: 12px 9px;
     text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink2);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
     white-space: nowrap;
-    transition: background .15s ease, color .15s ease;
   }
-  .nav a:hover, .nav a:focus-visible { background: #fff; color: var(--accent-ink); outline: none; }
+  .nav a:hover, .nav a:focus-visible { color: var(--ink); outline: none; }
 
   /* ── Layout ──────────────────────────── */
   .wrap {
-    max-width: 860px;
+    max-width: 820px;
     margin: 0 auto;
-    padding: 16px 14px 44px;
+    padding: 16px 12px 40px;
   }
   .card {
     background: var(--card);
-    border: 1px solid rgba(225, 232, 240, .8);
-    border-radius: var(--radius);
-    padding: 22px 17px 20px;
-    margin-top: 14px;
-    box-shadow: 0 1px 2px rgba(15, 35, 64, .04), 0 10px 26px rgba(15, 35, 64, .04);
-    scroll-margin-top: 58px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 20px 22px;
+    margin-top: 12px;
+    scroll-margin-top: 46px;
   }
-  .sec-head { display: flex; align-items: center; gap: 9px; }
+  .sec-head { display: flex; align-items: baseline; gap: 8px; }
   .sec-no {
     flex: 0 0 auto;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: var(--soft);
-    color: var(--accent);
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: .03em;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--faint);
   }
   h2 {
     font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -.028em;
+    font-weight: 700;
+    letter-spacing: -.03em;
     line-height: 1.35;
     color: var(--ink);
   }
   .sec-desc {
-    margin-top: 7px;
+    margin-top: 8px;
     font-size: 13px;
     line-height: 1.6;
     color: var(--muted);
   }
-  .sec-body { margin-top: 15px; }
+  .sec-desc b { font-weight: 600; color: var(--slate); }
+  .sec-body { margin-top: 20px; }
 
   /* ── Badges ──────────────────────────── */
   .badge {
     display: inline-flex;
     align-items: center;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -.01em;
+    width: fit-content;
+    max-width: max-content;
     white-space: nowrap;
-    line-height: 1.3;
+    flex-shrink: 0;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.35;
   }
-  .b-stable { background: #E3F5ED; color: #0B6B4B; }
-  .b-fit    { background: #E8F1FB; color: #1B4F84; }
-  .b-bold   { background: #ECE9FA; color: #4A3AA0; }
-  .b-up     { background: #FEF1DC; color: #8A5300; }
-  .b-reach  { background: #FCE8E5; color: #A12E22; }
-  .b-no     { background: #EEF1F5; color: #5B6B7C; }
+  .b-stable { background: #E7F5EF; color: #0B6B4B; }
+  .b-fit    { background: #E8F0FB; color: #1B4F84; }
+  .b-bold   { background: #EEEBF8; color: #4E3CA8; }
+  .b-up     { background: #FDF2E1; color: #9A5500; }
+  .b-reach  { background: #FBE9E7; color: #A12E22; }
+  .b-no     { background: #F1F3F5; color: #5B6472; }
 
-  /* ── Explanation box & legend ────────── */
+  /* ── Explanation & legend ────────────── */
   .explain {
     display: grid;
-    gap: 8px;
-    padding: 14px 14px 13px;
-    border-radius: 16px;
-    background: #F4F8FD;
-    border: 1px solid #D9E7F5;
-    font-size: 13px;
+    gap: 3px;
+    font-size: 12.5px;
     line-height: 1.65;
-    color: var(--ink2);
+    color: var(--muted);
   }
-  .explain p b { color: var(--accent-ink); font-weight: 800; }
-  .explain p + p { margin-top: 6px; }
-  .legend {
-    margin-top: 10px;
-    padding: 14px 14px 13px;
-    border-radius: 16px;
-    background: #F8FAFC;
-    border: 1px solid var(--line);
+  .explain p b { color: var(--slate); font-weight: 600; }
+
+  .legend-strip {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
   }
-  .legend-title { font-size: 12px; font-weight: 800; letter-spacing: .02em; color: var(--ink2); }
-  .legend-list {
+  .legend-chips {
     list-style: none;
     padding: 0;
-    margin: 9px 0 0;
-    display: grid;
-    gap: 6px;
-  }
-  .legend-list li {
-    display: grid;
-    grid-template-columns: 86px minmax(0, 1fr);
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    font-size: 12.5px;
+    column-gap: 12px;
+    row-gap: 5px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .legend-chips li { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-meter {
+    margin-top: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    font-size: 11.5px;
     line-height: 1.5;
-    color: var(--ink2);
+    color: var(--muted);
   }
-  .legend-list .badge { justify-content: center; }
+  .legend-meter b { color: var(--ink2); font-weight: 600; }
+  .legend-meter .dot { color: #CBD5E1; }
   .legend-note {
-    margin-top: 10px;
-    padding-top: 9px;
-    border-top: 1px dashed var(--line);
-    font-size: 12.5px;
-    line-height: 1.62;
-    color: var(--ink2);
+    margin-top: 4px;
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--muted);
   }
-  .legend-note b { font-weight: 800; color: var(--ink); }
   .swatch {
     display: inline-block;
-    width: 22px;
-    height: 8px;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 6px;
     border-radius: 999px;
-    background: #7B96B2;
-    vertical-align: 0;
+    background: var(--bar);
+    vertical-align: -1px;
   }
   .swatch.me {
-    width: 4px;
-    height: 16px;
-    border-radius: 3px;
-    background: var(--mark);
-    box-shadow: 0 0 0 2px #fff;
-    vertical-align: -4px;
+    width: 2px;
+    height: 13px;
+    border-radius: 2px;
+    background: var(--cobalt);
+    vertical-align: -2px;
   }
-  .legend-meter {
-    margin-top: 9px;
-    padding-top: 9px;
-    border-top: 1px dashed var(--line);
-    font-size: 12.5px;
-    line-height: 1.65;
-    color: var(--ink2);
+  .legend-bar {
+    margin: 0 0 16px;
+    font-size: 11.5px;
+    line-height: 2;
+    color: var(--muted);
   }
-  .legend-meter p { display: flex; align-items: center; gap: 7px; }
-  .legend-meter p + p { margin-top: 4px; }
-  .legend-meter b { font-weight: 800; color: var(--ink); }
-  .legend-meter .swatch { flex: 0 0 auto; }
-  .legend-meter .scale { display: block; margin-top: 6px; color: var(--muted); }
+  .legend-bar .lb { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; vertical-align: middle; }
+  .legend-bar .sep { margin: 0 2px; color: #CBD5E1; }
+  .legend-bar .legend-extra { display: block; color: var(--muted); }
 
   /* ── 01 Scores ───────────────────────── */
   .subjects {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
   }
-  .subj {
-    padding: 13px 13px 12px;
-    border-radius: 16px;
-    background: #F7FAFD;
-    border: 1px solid #E3EBF3;
-    min-width: 0;
-  }
-  .subj-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .subj-name { font-size: 12.5px; font-weight: 700; color: var(--ink2); line-height: 1.35; }
+  .subj { padding: 14px 0 15px; min-width: 0; border-top: 1px solid var(--line); }
+  .subj:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+  .subj:nth-child(odd) { padding-right: 14px; }
+  .subj:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+  .subj-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .subj-name { font-size: 13px; font-weight: 600; color: var(--slate); line-height: 1.4; }
+  .subj-name b { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .subj-name .sn-sub { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 500; color: var(--muted); }
   .grade {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 42px;
-    padding: 4px 8px;
-    border-radius: 10px;
-    font-size: 12.5px;
-    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
-  .g1 { background: #DDF3E8; color: #0A6747; }
-  .g2 { background: #E3EEFB; color: #1B4D82; }
-  .g3 { background: #FCEFD8; color: #85560A; }
-  .subj-score { margin-top: 9px; display: flex; align-items: baseline; gap: 5px; }
-  .subj-score .big { font-size: 23px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); line-height: 1.15; }
-  .subj-score .unit { font-size: 11px; font-weight: 700; color: var(--muted); }
-  .subj-meta { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.45; }
-  .subj-meta b { color: var(--ink2); font-weight: 800; }
+  .grade.g1 { background: #E7F5EF; color: #0B6B4B; }
+  .grade.g2 { background: #E8F0FB; color: #1B4F84; }
+  .grade.g3 { background: #FDF2E1; color: #9A5500; }
+  .subj-score { margin-top: 8px; display: flex; align-items: baseline; gap: 4px; }
+  .subj-score .big { font-size: 24px; font-weight: 700; letter-spacing: -.03em; color: var(--ink); line-height: 1.15; }
+  .subj-score .unit { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .subj-meta { margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.45; }
+  .subj-meta b { color: var(--ink2); font-weight: 600; }
   .strip {
-    margin-top: 8px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    border-top: 1px solid var(--line);
   }
   .pill {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 11px 13px;
-    border-radius: 14px;
-    background: #F7FAFD;
-    border: 1px solid #E3EBF3;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--ink2);
+    padding: 12px 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--slate);
   }
-  .pill b { font-size: 14px; font-weight: 800; color: #0A6747; }
+  .pill:nth-child(odd) { padding-right: 14px; }
+  .pill:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+  .pill b { font-size: 13px; font-weight: 700; color: var(--ink); }
   .stats {
-    margin-top: 10px;
+    margin-top: 18px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .stat {
-    padding: 14px 14px 13px;
-    border-radius: 16px;
-    background: linear-gradient(150deg, #1B446E, #122B49);
+    padding: 18px 16px;
+    border-radius: 12px;
+    background: var(--navy);
     color: #fff;
-    min-width: 0;
   }
-  .stat .k { display: block; font-size: 11.5px; font-weight: 700; color: #BFD6EC; letter-spacing: -.005em; line-height: 1.45; }
-  .stat strong { display: block; margin-top: 3px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
-  .stat .sub { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; color: #9FBAD4; line-height: 1.5; }
+  .stat { min-width: 0; }
+  .stat:first-child { padding-right: 12px; }
+  .stat + .stat { padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .14); }
+  .stat .k { display: block; font-size: 11px; font-weight: 500; color: #94A3B8; line-height: 1.45; }
+  .stat strong { display: block; margin-top: 4px; font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; color: #fff; }
+  .stat .sub { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 400; color: #94A3B8; line-height: 1.5; }
   .callout {
-    margin-top: 12px;
-    padding: 15px 15px 14px;
-    border-radius: 16px;
-    background: #F1F7FD;
-    border: 1px solid #D8E7F5;
-    border-left: 4px solid var(--accent);
-    font-size: 13.5px;
+    margin-top: 18px;
+    padding: 2px 0 2px 14px;
+    border-left: 2px solid var(--navy-accent);
+    font-size: 13px;
     line-height: 1.68;
-    color: var(--ink2);
+    color: var(--slate);
   }
-  .callout strong { color: var(--ink); font-weight: 800; }
+  .callout strong { color: var(--ink); font-weight: 600; }
   .callout .label {
-    display: inline-block;
-    margin-bottom: 4px;
+    display: block;
+    margin-bottom: 2px;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: .06em;
-    color: var(--accent);
+    color: var(--navy-accent);
   }
 
-  /* ── 02 University cards ─────────────── */
+  /* ── 02 University blocks ────────────── */
   .uni {
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px 14px 14px;
-    background: #fff;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-strong);
   }
-  .uni + .uni { margin-top: 10px; }
   .uni-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .uni-name { font-size: 17px; font-weight: 800; letter-spacing: -.025em; line-height: 1.35; color: var(--ink); }
-  .uni-meta { margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+  .uni-name { font-size: 17px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; color: var(--ink); }
+  .uni-meta { margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.5; }
   .uni-score {
-    margin-top: 12px;
+    margin-top: 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 8px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: #F5F9FE;
-    border: 1px solid #DCE9F6;
+    gap: 1px 2px;
   }
-  .uni-score .k { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: -.005em; line-height: 1.45; }
-  .uni-score .v { font-size: 29px; font-weight: 800; letter-spacing: -.035em; color: var(--accent-ink); line-height: 1.1; }
-  .uni-score .u { font-size: 13px; font-weight: 800; color: var(--accent-ink); }
-  .uni-score .hint { flex: 1 0 100%; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.5; }
-  .scores2 { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .scorebox {
-    padding: 12px 12px 11px;
-    border-radius: 14px;
-    background: #F5F9FE;
-    border: 1px solid #DCE9F6;
-    min-width: 0;
+  .uni-score .k { flex: 0 0 100%; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.45; }
+  .uni-score .v { font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
+  .uni-score .u { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .uni-score .hint { flex: 1 0 100%; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: var(--muted); line-height: 1.55; }
+  .scores2 {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .scorebox .k { display: block; font-size: 11.5px; font-weight: 800; color: var(--accent); line-height: 1.45; }
-  .scorebox .v { display: block; margin-top: 4px; font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: var(--accent-ink); line-height: 1.15; }
-  .scorebox .u { font-size: 12px; font-weight: 800; color: var(--accent-ink); }
-  .scorebox .cap { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--muted); }
-  .cutlist { margin-top: 10px; display: grid; gap: 5px; }
+  .scorebox { min-width: 0; padding: 0; }
+  .scorebox:first-child { padding-right: 12px; }
+  .scorebox + .scorebox { padding-left: 12px; border-left: 1px solid var(--line); }
+  .scorebox .k { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.45; }
+  .scorebox .v { display: block; margin-top: 4px; font-size: 25px; font-weight: 700; letter-spacing: -.03em; color: var(--ink); line-height: 1.15; }
+  .scorebox .u { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .scorebox .cap { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--muted); line-height: 1.45; }
+  .cutlist-cap { margin-top: 16px; font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: .01em; }
+  .cutlist { margin-top: 2px; }
   .cut-row {
-    padding: 9px 11px 8px;
-    border-radius: 11px;
-    background: #F7FAFD;
+    padding: 12px 0 9px;
+    border-bottom: 1px solid var(--line);
     font-size: 13px;
     line-height: 1.45;
   }
+  .cut-row:last-child { border-bottom: 0; padding-bottom: 0; }
   .cut-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .cut-row .n { color: var(--ink2); font-weight: 700; min-width: 0; }
-  .cut-row .n .sub { display: inline-block; margin-left: 3px; font-size: 11px; font-weight: 600; color: var(--muted); }
-  .cut-row .val { flex: 0 0 auto; display: flex; align-items: baseline; gap: 6px; font-weight: 800; color: var(--ink); white-space: nowrap; }
-  .cut-row .d { font-size: 12px; font-weight: 800; }
-  .cut-row .d.plus { color: #0E7A5F; }
-  .cut-row .d.minus { color: #B45309; }
-  .cut-row.ref { background: #EEF5FC; }
-  .cut-row.ref .n { font-weight: 800; color: var(--accent-ink); }
-  .cut-row .sub2 { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .cut-row .n { font-size: 13.5px; font-weight: 600; color: var(--ink); min-width: 0; }
+  .cut-row .n .sub { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 400; color: var(--muted); }
+  .cut-row .val { flex: 0 0 auto; display: flex; align-items: baseline; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .cut-row .d { font-size: 12px; font-weight: 600; }
+  .cut-row .d.plus { color: var(--navy-accent); }
+  .cut-row .d.minus { color: var(--amber); }
+  .cut-row.ref .n { color: var(--ink); font-weight: 600; }
+  .cut-row.ref .val { color: var(--cobalt); }
 
   /* meter */
-  .meter { margin-top: 7px; }
+  .meter { margin-top: 8px; }
   .meter-track {
     position: relative;
-    height: 8px;
+    height: 6px;
     border-radius: 999px;
-    background: #E6EDF5;
+    background: var(--track);
   }
   .meter-cut {
     position: absolute;
     left: 0; top: 0; bottom: 0;
-    border-radius: 999px 0 0 999px;
-    background: #7B96B2;
+    border-radius: 999px;
+    background: var(--bar);
   }
   .meter-me {
     position: absolute;
-    top: -4px; bottom: -4px;
-    width: 3px;
-    margin-left: -1.5px;
-    border-radius: 3px;
-    background: var(--mark);
-    box-shadow: 0 0 0 2px #fff;
+    top: -5px; bottom: -5px;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: var(--cobalt);
   }
   .meter-me::after {
     content: "";
     position: absolute;
-    left: 50%; top: -5px;
-    width: 7px; height: 7px;
-    transform: translateX(-50%) rotate(45deg);
-    border-radius: 2px;
-    background: var(--mark);
+    left: 50%; top: -4px;
+    width: 6px; height: 6px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--cobalt);
   }
   .meter-scale {
     display: flex;
     justify-content: space-between;
-    margin-top: 4px;
+    margin-top: 5px;
     font-size: 10px;
-    font-weight: 700;
-    color: var(--muted);
+    font-weight: 500;
+    color: var(--faint);
   }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .rc {
-    padding: 4px 9px;
-    border-radius: 9px;
-    background: #F0F6FC;
-    border: 1px solid #DCE9F6;
-    color: #1B4368;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.4;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #F3F4F6;
+    color: var(--slate);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.45;
   }
-  .rc.hl { background: #E9F6F0; border-color: #CFEAE0; color: #0A6747; }
-  .uni-note { margin-top: 9px; font-size: 12.5px; line-height: 1.62; color: var(--ink2); }
+  .rc.hl { background: #EEF2F7; color: var(--navy-accent); font-weight: 600; }
+  .uni-note { margin-top: 9px; font-size: 12.5px; line-height: 1.62; color: var(--slate); }
   .uni-note.muted { color: var(--muted); }
+  .uni-note b { font-weight: 600; color: var(--slate); }
   .notice {
-    margin-top: 11px;
-    padding: 11px 12px;
-    border-radius: 12px;
-    background: #FFF7E8;
-    border: 1px solid #F3E1BA;
+    margin-top: 12px;
+    padding: 2px 0 2px 12px;
+    border-left: 2px solid var(--amber);
     font-size: 12.5px;
-    font-weight: 700;
-    color: #7C5600;
-    line-height: 1.55;
+    font-weight: 500;
+    color: var(--slate);
+    line-height: 1.6;
   }
   .verdict {
-    margin-top: 11px;
-    padding-top: 11px;
-    border-top: 1px dashed var(--line);
-    display: block;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
     font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.7;
+    font-weight: 600;
+    color: var(--ink2);
+    line-height: 1.6;
   }
-  .verdict .badge { margin-right: 5px; vertical-align: 1px; }
-  .verdict .txt { display: inline; }
-  .verdict .badge + .badge { margin-left: 6px; }
+  .verdict::before { content: "→ "; color: var(--faint); font-weight: 500; }
   .subhead {
-    margin: 16px 0 8px;
-    font-size: 13px;
-    font-weight: 800;
+    margin: 18px 0 6px;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: .02em;
-    color: var(--accent);
+    color: var(--navy-accent);
   }
 
-  /* ── 03 Comparison table ─────────────── */
-  table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
-  table.cmp thead th {
-    text-align: left;
-    padding: 0 8px 9px;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: var(--muted);
-    letter-spacing: .02em;
-    border-bottom: 1px solid var(--line);
-    line-height: 1.4;
+  /* ── 03 Comparison list ──────────────── */
+  .cmp-head { display: none; }
+  .cmp { list-style: none; margin: 0; padding: 0; }
+  .cmp-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    padding: 16px 0 15px;
+    border-top: 1px solid var(--line-strong);
   }
-  table.cmp tbody td {
-    padding: 11px 8px;
-    vertical-align: top;
-    border-bottom: 1px solid var(--line);
+  .cmp-row:last-child { border-bottom: 1px solid var(--line-strong); }
+  .cr-name {
+    grid-column: 1;
+    order: 1;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .cr-uni { font-weight: 700; color: var(--ink); }
+  .cr-dept { color: var(--ink2); }
+  .cr-verdict { grid-column: 2; order: 2; justify-self: end; text-align: right; padding-top: 1px; }
+  .cr-verdict .vnote { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .cr-meta {
+    grid-column: 1 / -1;
+    order: 3;
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    font-size: 12px;
     line-height: 1.55;
-    color: var(--ink2);
+    color: var(--muted);
   }
-  table.cmp tbody tr:last-child td { border-bottom: 0; }
-  table.cmp .u { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
-  table.cmp .dept { font-weight: 600; }
-  table.cmp .g {
-    display: inline-block;
-    margin-left: 3px;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--soft);
-    color: var(--accent-ink);
-    font-size: 10.5px;
-    font-weight: 800;
+  .cr-meta-text { min-width: 0; }
+  .cr-group {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #EEF2F7;
+    color: var(--navy-accent);
+    font-size: 11px;
+    font-weight: 600;
     white-space: nowrap;
-    vertical-align: 1px;
+    line-height: 1.35;
   }
-  table.cmp .cut { font-weight: 800; color: var(--ink); white-space: normal; }
-  table.cmp .cutsub { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
-  table.cmp .vnote { display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 700; color: var(--muted); }
-  table.cmp td.verdict { border-top: 0; padding-top: 11px; margin: 0; display: table-cell; }
-  .tbl-legend { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .cr-cut {
+    grid-column: 1 / -1;
+    order: 4;
+    margin-top: 9px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 10px;
+  }
+  .cr-cutlabel { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .cr-cutval {
+    justify-self: end;
+    text-align: right;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cr-cutval .k { font-size: 12px; font-weight: 500; color: var(--slate); margin-right: 2px; }
+  .cr-cutval b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cr-cutval.na b { color: var(--muted); font-weight: 600; }
+  .cr-cutsub { grid-column: 1 / -1; justify-self: end; text-align: right; margin-top: 2px; font-size: 12px; color: var(--muted); }
+  .tbl-legend { margin-top: 14px; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
 
   /* ── 04 Combos ───────────────────────── */
   .tabs {
     display: flex;
-    gap: 5px;
-    padding: 5px;
-    border-radius: 17px;
-    background: #ECF2F9;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #F1F3F6;
   }
   .tab {
     flex: 1 1 0;
     min-width: 0;
     padding: 9px 4px 8px;
     border: 0;
-    border-radius: 13px;
+    border-radius: 8px;
     background: transparent;
     cursor: pointer;
-    font-size: 13.5px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 600;
     letter-spacing: -.02em;
-    color: var(--ink2);
+    color: var(--muted);
     line-height: 1.3;
-    transition: background .15s ease, box-shadow .15s ease, color .15s ease;
+    transition: background .15s ease, color .15s ease;
     -webkit-tap-highlight-color: transparent;
   }
-  .tab small { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
-  .tab[aria-selected="true"] { background: #fff; color: var(--navy-900); box-shadow: 0 2px 10px rgba(15, 35, 64, .12); }
-  .tab[aria-selected="true"] small { color: var(--accent); }
-  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .panel { display: none; margin-top: 14px; }
-  .panel.active { display: block; animation: fade .22s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  .combo-title { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+  .tab small { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 500; color: var(--faint); letter-spacing: -.01em; }
+  .tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(16, 24, 40, .08); }
+  .tab[aria-selected="true"] small { color: var(--slate); }
+  .tab:focus-visible { outline: 2px solid var(--navy-accent); outline-offset: 2px; }
+  .panel { display: none; margin-top: 16px; }
+  .panel.active { display: block; animation: fade .2s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  .combo-title { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
   .rec-tag {
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: #FFE9B8;
-    color: #7A4E00;
-    font-size: 11.5px;
-    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #EEF2F7;
+    color: var(--navy-accent);
+    font-size: 11px;
+    font-weight: 600;
   }
-  .combo-desc { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.6; }
-  .slots { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+  .combo-desc { margin-top: 4px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .slots { list-style: none; padding: 0; margin: 10px 0 0; }
   .slot {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 11px;
-    padding: 13px 12px;
-    border-radius: 16px;
-    background: #F8FAFD;
-    border: 1px solid #E3EBF3;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-strong);
   }
+  .slot:first-child { border-top: 0; padding-top: 8px; }
   .slot-g {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 26px;
-    border-radius: 9px;
-    background: var(--navy-800);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 800;
+    justify-self: start;
+    min-width: 40px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    background: #EEF2F7;
+    color: var(--navy-accent);
+    font-size: 11.5px;
+    font-weight: 700;
     letter-spacing: -.01em;
-  }
-  .slot.g1 .slot-g { background: #1F5C93; }
-  .slot.g2 .slot-g { background: #0F6B5C; }
-  .slot.g3 .slot-g { background: #6A4B9E; }
-  .slot-u { font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: var(--ink); }
-  .slot-d { margin-top: 3px; font-size: 12.5px; line-height: 1.58; color: var(--ink2); }
-  .slot-d .badge { margin-right: 4px; vertical-align: 1px; }
-  .note {
-    margin-top: 13px;
-    padding: 14px 14px 13px;
-    border-radius: 16px;
-    background: #FFF9EC;
-    border: 1px solid #F1E0BC;
-  }
-  .note h3 { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #7A5400; }
-  .note p { margin-top: 6px; font-size: 13px; line-height: 1.68; color: #4E4126; }
-  .note p + p { margin-top: 6px; }
-  .note strong { font-weight: 800; color: #2E2611; }
-
-  /* ── 05 Terms ────────────────────────── */
-  .terms { list-style: none; padding: 0; display: grid; gap: 8px; }
-  .term {
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: #F7FAFD;
-    border: 1px solid #E3EBF3;
-  }
-  .term b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.015em; color: #173B61; }
-  .term span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.62; color: var(--ink2); }
-
-  /* ── 06 Schedule ─────────────────────── */
-  .sched { display: grid; gap: 9px; }
-  .ev {
-    padding: 15px 14px 14px;
-    border-radius: 16px;
-    background: #F8FAFD;
-    border: 1px solid #E3EBF3;
-  }
-  .ev.urgent { background: #FFF4F1; border-color: #F4CFC7; }
-  .ev-when {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: 9px;
-    background: #E8F1FB;
-    color: #1B4F84;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -.005em;
     line-height: 1.4;
   }
-  .ev.urgent .ev-when { background: #FADDD6; color: #9E2B1C; }
-  .ev-title { margin-top: 9px; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: var(--ink); }
-  .ev-sub { margin-top: 4px; font-size: 13px; line-height: 1.62; color: var(--ink2); }
-  .countdown { display: block; margin-top: 7px; font-size: 12.5px; font-weight: 800; color: #9E2B1C; }
-
-  /* ── 07 마지막 확인 팁 · 모의지원 사이트 ── */
-  .tip-lead {
-    padding: 14px 14px 13px;
-    border-radius: 16px;
-    background: #F4F8FD;
-    border: 1px solid #D9E7F5;
-    font-size: 13.5px;
-    line-height: 1.68;
-    color: var(--ink2);
+  .slot-u { font-size: 15px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; color: var(--ink); }
+  .slot-d { margin-top: 4px; font-size: 13px; line-height: 1.62; color: var(--slate); }
+  .slot-d .badge { margin-right: 5px; vertical-align: 1px; }
+  .note {
+    margin-top: 20px;
+    padding: 2px 0 2px 14px;
+    border-left: 2px solid var(--amber);
   }
-  .tip-lead strong { color: var(--accent-ink); font-weight: 800; }
-  .sites { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; }
+  .note h3 { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--amber); }
+  .note p { margin-top: 4px; font-size: 13px; line-height: 1.68; color: var(--slate); }
+  .note p + p { margin-top: 6px; }
+  .note strong { font-weight: 600; color: var(--ink); }
+
+  /* ── 05 Terms ────────────────────────── */
+  .terms { list-style: none; padding: 0; margin: 0; }
+  .term { padding: 14px 0; border-top: 1px solid var(--line); }
+  .term:first-child { border-top: 0; padding-top: 0; }
+  .term:last-child { padding-bottom: 0; }
+  .term b { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+  .term > span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.65; color: var(--slate); }
+
+  /* ── 06 Schedule ─────────────────────── */
+  .sched { display: grid; }
+  .ev { padding: 16px 0; border-top: 1px solid var(--line-strong); }
+  .ev:first-child { border-top: 0; padding-top: 0; }
+  .ev:last-child { padding-bottom: 0; }
+  .ev.urgent { border-left: 2px solid var(--amber); padding-left: 14px; }
+  .ev-when { display: inline-block; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  .ev.urgent .ev-when { color: var(--amber); }
+  .ev-title { margin-top: 6px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; color: var(--ink); }
+  .ev-sub { margin-top: 4px; font-size: 13px; line-height: 1.62; color: var(--slate); }
+  .countdown { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--amber); }
+
+  /* ── 07 Closing tip ──────────────────── */
+  .tip-lead { font-size: 13.5px; line-height: 1.68; color: var(--slate); }
+  .tip-lead strong { color: var(--ink); font-weight: 600; }
+  .sites { list-style: none; margin: 14px 0 0; padding: 0; }
+  .sites li { border-top: 1px solid var(--line-strong); }
+  .sites li:last-child { border-bottom: 1px solid var(--line-strong); }
   .site {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    align-items: baseline;
     column-gap: 10px;
-    padding: 14px 14px 13px;
-    border-radius: 16px;
-    background: #F8FAFD;
-    border: 1px solid #E3EBF3;
+    padding: 14px 0;
     text-decoration: none;
-    transition: border-color .15s ease, background .15s ease;
-    -webkit-tap-highlight-color: transparent;
   }
-  .site:hover, .site:focus-visible { background: #EEF5FC; border-color: #B7D0E8; outline: none; }
-  .site-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; color: #173B61; }
+  .site-name { font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; color: var(--ink); }
   .site-go {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--accent);
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-accent);
     white-space: nowrap;
   }
-  .site-go::after { content: "↗"; font-size: 13px; line-height: 1; }
-  .site-desc { grid-column: 1 / -1; margin-top: 4px; font-size: 13px; line-height: 1.62; color: var(--ink2); }
-  .site-desc strong { font-weight: 800; color: var(--ink); }
-  .tip-close { margin-top: 12px; font-size: 12.5px; line-height: 1.68; color: var(--muted); }
+  .site-go::after { content: "↗"; font-size: 12.5px; line-height: 1; }
+  .site-desc { grid-column: 1 / -1; margin-top: 4px; font-size: 13px; line-height: 1.62; color: var(--slate); }
+  .site-desc strong { font-weight: 600; color: var(--ink); }
+  .site:hover .site-name, .site:focus-visible .site-name { text-decoration: underline; text-underline-offset: 3px; }
+  .site:focus-visible { outline: none; }
+  .tip-close { margin-top: 14px; font-size: 12.5px; line-height: 1.68; color: var(--muted); }
 
   /* ── Footer ──────────────────────────── */
-  .foot { margin-top: 16px; padding: 0 2px; }
-  .caveat {
-    padding: 16px 16px 15px;
-    border-radius: 18px;
-    background: #fff;
-    border: 1px solid var(--line);
-  }
-  .caveat h3 { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: var(--ink2); }
-  .caveat p { margin-top: 6px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
-  .caveat p strong { color: var(--ink2); font-weight: 700; }
-  .foot .btn-copy { margin-top: 12px; }
-  .fineprint { margin-top: 14px; text-align: center; font-size: 11.5px; font-weight: 600; color: #8999AA; line-height: 1.6; }
+  .foot { margin-top: 24px; padding: 20px 4px 0; border-top: 1px solid var(--line-strong); }
+  .caveat h3 { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--ink2); }
+  .caveat p { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+  .caveat p strong { color: var(--ink2); font-weight: 600; }
+  .foot .btn-copy { margin-top: 16px; }
+  .fineprint { margin-top: 16px; text-align: center; font-size: 11.5px; font-weight: 500; color: var(--faint); line-height: 1.6; }
 
   /* ── Toast ───────────────────────────── */
   .toast {
@@ -814,90 +762,65 @@
     bottom: calc(22px + env(safe-area-inset-bottom, 0px));
     z-index: 100;
     max-width: calc(100vw - 32px);
-    padding: 12px 18px;
+    padding: 11px 18px;
     border-radius: 999px;
-    background: #0F2340;
+    background: var(--navy);
     color: #fff;
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 600;
     text-align: center;
-    box-shadow: 0 12px 32px rgba(15, 35, 64, .30);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .24);
     pointer-events: none;
     opacity: 0;
-    transform: translate(-50%, 14px);
+    transform: translate(-50%, 12px);
     transition: opacity .2s ease, transform .2s ease;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   /* ── Desktop ─────────────────────────── */
-  @media (min-width: 720px) {
-    .hero { border-radius: 0 0 34px 34px; }
-    .hero-in { padding: 54px 34px 42px; }
-    .lede { font-size: 15.5px; }
-    .btn-copy { width: auto; padding: 14px 24px; }
-    .wrap { padding: 20px 22px 56px; }
-    .card { padding: 30px 32px 28px; margin-top: 18px; border-radius: 26px; }
+  @media (min-width: 700px) {
+    .hero-in { padding: 56px 28px 40px; }
+    .btn-copy { width: auto; padding: 13px 22px; }
+    .wrap { padding: 20px 20px 56px; }
+    .card { padding: 28px 28px 26px; margin-top: 16px; border-radius: 18px; }
     h2 { font-size: 22px; }
-    .sec-body { margin-top: 18px; }
-    .subjects { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .stat { padding: 18px 20px 17px; }
-    .stat strong { font-size: 32px; }
-    .uni { padding: 20px 20px 17px; }
-    .uni-name { font-size: 18px; }
+    .sec-body { margin-top: 22px; }
+    .subjects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .subj { padding: 0 0 0 18px; border-top: 0; border-left: 1px solid var(--line); }
+    .subj:first-child { padding-left: 0; border-left: 0; }
+    .subj:nth-child(odd) { padding-right: 0; }
+    .subj:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--line); }
+    .subj:nth-child(-n+2) { padding-top: 0; }
+    .stats { padding: 22px 24px; }
+    .stat strong { font-size: 34px; }
     .uni-score .v { font-size: 34px; }
-    .scorebox .v { font-size: 26px; }
-    .cutlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cutlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
     .cutlist.one { grid-template-columns: 1fr; }
-    .slot { grid-template-columns: 56px minmax(0, 1fr); padding: 15px 15px; }
-    .ev { padding: 18px 18px 17px; }
-    .tip-lead { font-size: 14px; }
-    .site { padding: 15px 16px 14px; }
-    .legend-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tbl-legend { font-size: 12.5px; }
-  }
-  @media (min-width: 720px) and (max-width: 780px) { table.cmp { font-size: 12.5px; } }
-
-  /* ── Mobile table → stacked cards ────── */
-  @media (max-width: 639px) {
-    table.cmp thead { display: none; }
-    table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: 100%; }
-    table.cmp tbody tr {
-      margin-top: 9px;
-      padding: 13px 13px 12px;
-      border: 1px solid #E3EBF3;
-      border-radius: 15px;
-      background: #FAFCFE;
-    }
-    table.cmp tbody tr:first-child { margin-top: 0; }
-    table.cmp tbody td {
-      padding: 0;
-      border: 0;
-      font-size: 13px;
-    }
-    table.cmp tbody td + td { margin-top: 5px; }
-    table.cmp tbody td[data-label] {
+    .cmp-head {
       display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
-      column-gap: 8px;
-      align-items: start;
-      text-align: left;
-    }
-    table.cmp tbody td[data-label]::before {
-      content: attr(data-label);
-      display: block;
-      margin: 0;
-      padding-top: 2px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: .03em;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.45fr) 78px;
+      column-gap: 20px;
+      padding: 12px 0 10px;
+      border-top: 1px solid var(--line-strong);
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--muted);
-      line-height: 1.45;
     }
-    table.cmp .u { display: inline; font-size: 14.5px; margin-right: 4px; }
-    table.cmp td.uni { line-height: 1.5; }
-    table.cmp td.verdict { display: grid; padding-top: 0; border-top: 0; }
-    table.cmp .vnote { display: block; margin-top: 3px; }
+    .cmp-row {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.45fr) 78px;
+      column-gap: 20px;
+      padding: 16px 0;
+      align-items: start;
+    }
+    .cr-name { order: 1; grid-column: 1; }
+    .cr-cut { order: 2; grid-column: 2; display: block; margin-top: 0; }
+    .cr-meta { order: 3; grid-column: 3; margin-top: 0; display: block; font-size: 12.5px; }
+    .cr-group { margin-right: 4px; }
+    .cr-cutlabel { display: none; }
+    .cr-cutval { text-align: left; justify-self: auto; white-space: normal; }
+    .cr-cutsub { display: block; text-align: left; justify-self: auto; margin-top: 2px; }
+    .cr-verdict { order: 4; grid-column: 4; justify-self: start; text-align: left; }
+    .tabs { max-width: 460px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -947,7 +870,7 @@
       <div class="subjects">
         <div class="subj">
           <div class="subj-top">
-            <span class="subj-name">국어<br>언어와 매체</span>
+            <span class="subj-name"><b>국어</b><span class="sn-sub">언어와 매체</span></span>
             <span class="grade g3">3등급</span>
           </div>
           <div class="subj-score"><span class="big">123점</span><span class="unit">표준점수</span></div>
@@ -955,7 +878,7 @@
         </div>
         <div class="subj">
           <div class="subj-top">
-            <span class="subj-name">수학<br>미적분</span>
+            <span class="subj-name"><b>수학</b><span class="sn-sub">미적분</span></span>
             <span class="grade g2">2등급</span>
           </div>
           <div class="subj-score"><span class="big">126점</span><span class="unit">표준점수</span></div>
@@ -963,7 +886,7 @@
         </div>
         <div class="subj">
           <div class="subj-top">
-            <span class="subj-name">물리학Ⅰ</span>
+            <span class="subj-name"><b>물리학Ⅰ</b></span>
             <span class="grade g1">1등급</span>
           </div>
           <div class="subj-score"><span class="big">65점</span><span class="unit">표준점수</span></div>
@@ -971,7 +894,7 @@
         </div>
         <div class="subj">
           <div class="subj-top">
-            <span class="subj-name">생명과학Ⅰ</span>
+            <span class="subj-name"><b>생명과학Ⅰ</b></span>
             <span class="grade g1">1등급</span>
           </div>
           <div class="subj-score"><span class="big">70점</span><span class="unit">표준점수</span></div>
@@ -1006,593 +929,588 @@
   </section>
 
   <!-- 02 변표 환산 -->
-  <section class="card" id="convert" aria-labelledby="h-convert">
-    <div class="sec-head"><span class="sec-no">02</span><h2 id="h-convert">2027 공식 변표 환산 결과</h2></div>
-    <p class="sec-desc">2026년 12월 각 대학 입학처 공지 기준 · 대학마다 만점과 가산 방식이 달라 점수는 각 대학 기준으로 봅니다.</p>
-    <div class="sec-body">
+<section aria-labelledby="h-convert" class="card" id="convert">
+<div class="sec-head"><span class="sec-no">02</span><h2 id="h-convert">2027 공식 변표 환산 결과</h2></div>
+<p class="sec-desc">2026년 12월 각 대학 입학처 공지 기준 · 대학마다 만점과 가산 방식이 달라 점수는 각 대학 기준으로 봅니다.</p>
+<div class="sec-body">
+<div class="explain">
+<p><b>환산점수</b> — 대학마다 정한 계산식으로 내 수능 점수를 바꾼 점수. 대학마다 만점이 달라(예: 경희대 600점 만점 · 연세대 950점 만점) 다른 학교와 직접 비교하지 않고, 같은 학교의 작년 <span class="nb">70%컷</span>과만 비교합니다.</p>
+<p><b>평균 백분위</b> — 국·수·탐 백분위 3개의 단순 평균 (민영 92.3%). 학교끼리 대략적인 높낮이를 볼 때만 참고합니다.</p>
+</div>
+<div aria-label="판단 표시와 막대 읽는 법" class="legend-strip" role="note">
+<ul class="legend-chips">
+<li><span class="badge b-stable">안정</span>작년 컷보다 여유</li>
+<li><span class="badge b-fit">적정~소신</span>작년 컷과 비슷하거나 조금 아래 · 해 볼 만함</li>
+<li><span class="badge b-bold">소신</span>다소 도전</li>
+<li><span class="badge b-up">상향</span>합격 기대가 낮은 도전</li>
+<li><span class="badge b-reach">완전 상향</span>작년 컷과 차이가 커 기대가 낮은 도전</li>
+<li><span class="badge b-no">비추천</span>반영방식상 손해</li>
+</ul>
+<p class="legend-meter"><span class="swatch"></span><b>회색 막대</b> = 작년 <span class="nb">70%컷</span> <span class="dot">·</span> <span class="swatch me"></span><b>파란 선</b> = 민영 점수 (확대 구간)</p>
+<p class="legend-note">막대가 길수록 작년 컷이 높고, 파란 선이 막대 끝보다 오른쪽이면 작년 컷보다 점수가 높습니다. 막대 아래 눈금(예: 380~395점)은 그 대학 환산점수의 확대 구간 양 끝값입니다.</p>
+</div>
+<!-- 경희대 -->
+<article class="uni">
+<div class="uni-top">
+<div>
+<h3 class="uni-name">경희대 자연</h3>
+<p class="uni-meta">600점 만점 · <span class="nb">2026-12-18</span> 변표 · 과탐 과목당 +4점</p>
+</div>
+<span class="badge b-stable">안정</span>
+</div>
+<div class="uni-score">
+<span class="k">민영 환산점수 (600점 만점)</span>
+<span class="v">392.72</span><span class="u">점</span>
+<span class="hint">표시된 작년 <span class="nb">70%컷</span>도 모두 같은 대학 환산점수(600점 만점)입니다. +·− 값은 민영 환산점수 − 작년 <span class="nb">70%컷</span> 환산점수.</span>
+</div>
+<p class="cutlist-cap">작년 <span class="nb">70%컷</span> 환산점수</p><div class="cutlist">
+<div class="cut-row">
+<div class="cut-line"><span class="n">신소재공학과</span><span class="val">388.07점<span class="d plus">+4.65점</span></span></div>
+<div aria-label="환산점수 600점 만점, 380점부터 395점까지 확대 눈금. 민영 환산점수 392.72점, 작년 70%컷 환산점수 388.07점." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:53.8%"></span><span class="meter-me" style="left:84.8%"></span></div>
+<div class="meter-scale"><span>380점</span><span>395점</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">화학공학과</span><span class="val">388.17점<span class="d plus">+4.55점</span></span></div>
+<div aria-label="환산점수 600점 만점, 380점부터 395점까지 확대 눈금. 민영 환산점수 392.72점, 작년 70%컷 환산점수 388.17점." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:54.5%"></span><span class="meter-me" style="left:84.8%"></span></div>
+<div class="meter-scale"><span>380점</span><span>395점</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">융합바이오·신소재</span><span class="val">386.07점<span class="d plus">+6.65점</span></span></div>
+<div aria-label="환산점수 600점 만점, 380점부터 395점까지 확대 눈금. 민영 환산점수 392.72점, 작년 70%컷 환산점수 386.07점." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:40.5%"></span><span class="meter-me" style="left:84.8%"></span></div>
+<div class="meter-scale"><span>380점</span><span>395점</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">가군 화학과</span><span class="val">389.81점<span class="d plus">+2.91점</span></span></div>
+<div aria-label="환산점수 600점 만점, 380점부터 395점까지 확대 눈금. 민영 환산점수 392.72점, 작년 70%컷 환산점수 389.81점." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:65.4%"></span><span class="meter-me" style="left:84.8%"></span></div>
+<div class="meter-scale"><span>380점</span><span>395점</span></div>
+</div>
+</div>
+</div>
+<p class="verdict">든든한 마지노선</p>
+</article>
+<!-- 연세대 -->
+<article class="uni">
+<div class="uni-top">
+<div>
+<h3 class="uni-name">연세대(서울) 유형Ⅱ 자연</h3>
+<p class="uni-meta">950점 만점 · <span class="nb">2026-12-16</span> 변표 · <span class="nb">과탐 +3%</span></p>
+</div>
+<span class="badge b-reach">완전 상향</span>
+</div>
+<div class="uni-score">
+<span class="k">민영 환산점수 (950점 만점)</span>
+<span class="v">653.27</span><span class="u">점</span>
+<span class="hint">표시된 작년 <span class="nb">70%컷</span>도 모두 같은 대학 환산점수(950점 만점)입니다. +·− 값은 민영 환산점수 − 작년 <span class="nb">70%컷</span> 환산점수.</span>
+</div>
+<p class="cutlist-cap">작년 <span class="nb">70%컷</span> 환산점수</p><div class="cutlist">
+<div class="cut-row">
+<div class="cut-line"><span class="n">화공생명공학부</span><span class="val">662.26점<span class="d minus">−8.99점</span></span></div>
+<div aria-label="환산점수 950점 만점, 650점부터 670점까지 확대 눈금. 민영 환산점수 653.27점, 작년 70%컷 환산점수 662.26점." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:61.3%"></span><span class="meter-me" style="left:16.4%"></span></div>
+<div class="meter-scale"><span>650점</span><span>670점</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">진리자유학부(자연)</span><span class="val">663.19점<span class="d minus">−9.92점</span></span></div>
+<div aria-label="환산점수 950점 만점, 650점부터 670점까지 확대 눈금. 민영 환산점수 653.27점, 작년 70%컷 환산점수 663.19점." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:66.0%"></span><span class="meter-me" style="left:16.4%"></span></div>
+<div class="meter-scale"><span>650점</span><span>670점</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">수학과</span><span class="val">658.91점<span class="d minus">−5.64점</span></span></div>
+<div aria-label="환산점수 950점 만점, 650점부터 670점까지 확대 눈금. 민영 환산점수 653.27점, 작년 70%컷 환산점수 658.91점." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:44.6%"></span><span class="meter-me" style="left:16.4%"></span></div>
+<div class="meter-scale"><span>650점</span><span>670점</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">물리학과</span><span class="val">657.66점<span class="d minus">−4.39점</span></span></div>
+<div aria-label="환산점수 950점 만점, 650점부터 670점까지 확대 눈금. 민영 환산점수 653.27점, 작년 70%컷 환산점수 657.66점." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:38.3%"></span><span class="meter-me" style="left:16.4%"></span></div>
+<div class="meter-scale"><span>650점</span><span>670점</span></div>
+</div>
+</div>
+</div>
+<p class="verdict">영어 1등급·<span class="nb">과탐 +3%가</span> 붙어도 작년 <span class="nb">70%컷</span> 환산점수 대비 약 4~10점 낮음 · 도전 카드</p>
+</article>
+<!-- 한양대 -->
+<article class="uni">
+<div class="uni-top">
+<div>
+<h3 class="uni-name">한양대(서울) 자연</h3>
+<p class="uni-meta">수능 900점 만점 + 학생부종합평가 100점 · <span class="nb">2026-12-24</span> 변표</p>
+</div>
+<span class="badge b-fit">적정~소신</span>
+</div>
+<div class="scores2">
+<div class="scorebox">
+<span class="k">가군 화학과 · <span class="nb">과탐 +1%</span></span>
+<span class="v">841.43<span class="u">점</span></span>
+<span class="cap">수능 환산점수 (수능 900점 만점)</span>
+</div>
+<div class="scorebox">
+<span class="k">나군 신소재·화공·생명 등 · <span class="nb">과탐 +3%</span></span>
+<span class="v">841.37<span class="u">점</span></span>
+<span class="cap">수능 환산점수 (수능 900점 만점)</span>
+</div>
+</div>
+<p class="uni-note muted">학생부종합평가 100점은 따로 더해집니다. 아래 컷은 수능 환산점수가 아닌 <b>평균 백분위</b>(국·수·탐 백분위 평균) 기준입니다.</p>
+<p class="cutlist-cap">작년 <span class="nb">70%컷</span> 평균 백분위</p><div class="cutlist one">
+<div class="cut-row ref">
+<div class="cut-line"><span class="n">민영 평균 백분위 (국·수·탐 백분위 평균)</span><span class="val">92.3%</span></div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">신소재공학부<span class="sub"> 추가합격 63명</span></span><span class="val">92.0%</span></div>
+<div aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 92.0%." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:20%"></span><span class="meter-me" style="left:26%"></span></div>
+<div class="meter-scale"><span>91%</span><span>96%</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">바이오메디컬공학</span><span class="val">92.7%</span></div>
+<div aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 92.7%." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:34%"></span><span class="meter-me" style="left:26%"></span></div>
+<div class="meter-scale"><span>91%</span><span>96%</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">화학과</span><span class="val">92.9%</span></div>
+<div aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 92.9%." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:38%"></span><span class="meter-me" style="left:26%"></span></div>
+<div class="meter-scale"><span>91%</span><span>96%</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">생명공학과</span><span class="val">94.3%</span></div>
+<div aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 94.3%." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:66%"></span><span class="meter-me" style="left:26%"></span></div>
+<div class="meter-scale"><span>91%</span><span>96%</span></div>
+</div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">화학공학과</span><span class="val">95.5%</span></div>
+<div aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 95.5%." class="meter" role="img">
+<div class="meter-track"><span class="meter-cut" style="width:90%"></span><span class="meter-me" style="left:26%"></span></div>
+<div class="meter-scale"><span>91%</span><span>96%</span></div>
+</div>
+</div>
+</div>
+<p class="uni-note muted">평균 백분위는 가산점·학생부 평가를 반영하기 전 단순 평균이라 대략적인 방향으로만 봅니다.</p>
+<p class="verdict">신소재·바이오메디컬은 적정~소신, 화공·생명공은 상향 도전</p>
+</article>
+<!-- 성균관대 -->
+<article class="uni">
+<div class="uni-top">
+<div>
+<h3 class="uni-name">성균관대</h3>
+<p class="uni-meta"><span class="nb">2026-12-28</span> 변표 · 2027 반영방식 전면 개편</p>
+</div>
+<span class="badge b-bold">소신</span>
+</div>
+<div class="notice">작년 <span class="nb">70%컷</span> 환산점수와 직접 비교 불가 — 2027학년도 반영방식이 전면 개편됐습니다.</div>
+<p class="subhead">가군 · 자연과학계열</p>
+<div class="chips">
+<span class="rc">국어 15%</span>
+<span class="rc hl">수학/탐구 우수 영역 순 40% / 30%</span>
+<span class="rc">영어 15% (128.5점)</span>
+<span class="rc"><span class="nb">과탐 +3%</span></span>
+</div>
+<p class="uni-note">과탐 평균 백분위 97% → 탐구 40% 적용. 1학년 공통 기초수업 후 2학년 진입 시 생명과학·화학·수학·물리 중 전공을 고르는 묶음 입학입니다.</p>
+<p class="subhead">다군 · 배터리 · 글로벌바이오메디컬 · 에너지 · 양자정보</p>
+<div class="chips">
+<span class="rc hl">탐구 잘 본 1과목 (생1 백분위 99% → 가산 포함 환산점수 70.49점)</span>
+<span class="rc">국어·수학 중 35% / 30%</span>
+<span class="rc">영어 10%</span>
+</div>
+<p class="verdict">성적표 강점을 가장 크게 살리는 최우선 상위권 카드</p>
+</article>
+<!-- 중앙대 -->
+<article class="uni">
+<div class="uni-top">
+<div>
+<h3 class="uni-name">중앙대 화학공학과</h3>
+<p class="uni-meta">가군 · <span class="nb">2026-12-21</span> 변표 · <span class="nb">수능 90% + 출결 10%</span></p>
+</div>
+<span class="badge b-bold">소신</span>
+</div>
+<div class="chips">
+<span class="rc">국어 30%</span>
+<span class="rc">수학 35%</span>
+<span class="rc">탐구 35%</span>
+<span class="rc hl">과탐 과목별 +5% 가산</span>
+</div>
+<div class="cutlist one">
+<div class="cut-row">
+<div class="cut-line"><span class="n">작년 <span class="nb">70%컷</span> 평균 백분위<span class="sub"> 추가합격 31명</span></span><span class="val">92.5~93.0%</span></div>
+</div>
+</div>
+<p class="verdict">정통 화공 간판이 필요하면 성균관대 자연과학계열과 비교</p>
+</article>
+<!-- 서강대 -->
+<article class="uni">
+<div class="uni-top">
+<div>
+<h3 class="uni-name">서강대 화공생명공학과</h3>
+<p class="uni-meta">나군 · A형</p>
+</div>
+<span class="badge b-no">비추천</span>
+</div>
+<div class="chips">
+<span class="rc">국어 36.7%</span>
+<span class="rc">수학 43.3%</span>
+<span class="rc">탐구 20%</span>
+</div>
+<div class="cutlist one">
+<div class="cut-row">
+<div class="cut-line"><span class="n">작년 <span class="nb">70%컷</span> 평균 백분위</span><span class="val">93.8~94.0%</span></div>
+</div>
+</div>
+<p class="verdict">국어·수학 비중이 커서 민영 성적표에 불리</p>
+</article>
+<!-- 고려대 / 서울대 -->
+<article class="uni">
+<div class="uni-top">
+<div>
+<h3 class="uni-name">고려대(가군) · 서울대(나군)</h3>
+<p class="uni-meta">현실적으로 많이 높음</p>
+</div>
+<span class="badge b-up">상향</span>
+</div>
+<p class="cutlist-cap">작년 <span class="nb">70%컷</span> 평균 백분위</p><div class="cutlist">
+<div class="cut-row">
+<div class="cut-line"><span class="n">고려대 자연 끝자락</span><span class="val">94%</span></div>
+</div>
+<div class="cut-row">
+<div class="cut-line"><span class="n">서울대 농생대 끝자락</span><span class="val">94~96%</span></div>
+</div>
+</div>
+<p class="uni-note">고려대는 국어 31.3% 반영. 서울대는 국어 33.3% + 2단계 교과평가 20% 반영이며, 나군이라 경희대와 겹칩니다.</p>
+<p class="verdict">현실적으로 많이 높음 · 서울대는 나군이라 경희대와 겹침</p>
+</article>
+</div>
+</section>
 
-      <div class="explain">
-        <p><b>환산점수</b> — 대학마다 정한 계산식으로 내 수능 점수를 바꾼 점수. <b>대학마다 만점이 달라 다른 학교와 직접 비교하면 안 되고, 같은 학교의 작년 70%컷과만 비교</b>합니다. (예: 경희대 600점 만점 · 연세대 950점 만점)</p>
-        <p><b>평균 백분위</b> — 국·수·탐 백분위 3개의 단순 평균 (민영 92.3%). 학교끼리 대략적인 높낮이를 볼 때만 참고합니다.</p>
-      </div>
-
-      <div class="legend" role="note" aria-label="판단 표시와 막대 읽는 법">
-        <p class="legend-title">표시 읽는 법</p>
-        <ul class="legend-list">
-          <li><span class="badge b-stable">안정</span> 작년 컷보다 여유</li>
-          <li><span class="badge b-fit">적정~소신</span> 작년 컷과 비슷하거나 조금 아래 · 해 볼 만함</li>
-          <li><span class="badge b-bold">소신</span> 다소 도전</li>
-          <li><span class="badge b-up">상향</span> 합격 기대가 낮은 도전</li>
-          <li><span class="badge b-reach">완전 상향</span> 작년 컷과 차이가 커 기대가 낮은 도전</li>
-          <li><span class="badge b-no">비추천</span> 반영방식상 손해</li>
-        </ul>
-        <div class="legend-meter">
-          <p><span class="swatch"></span> <span><b>회색 막대</b> = 막대 끝이 작년 70%컷 (막대가 길수록 컷이 높음)</span></p>
-          <p><span class="swatch me"></span> <span><b>금색 세로선</b> = 민영 점수 (막대 끝보다 오른쪽이면 작년 컷보다 점수가 높음)</span></p>
-          <span class="scale">막대의 눈금(예: 380~395점)은 그 대학 환산점수의 확대 구간이며, 눈금 양 끝 값을 막대 아래에 적어 두었습니다.</span>
-        </div>
-      </div>
-
-      <!-- 경희대 -->
-      <article class="uni" style="margin-top:14px">
-        <div class="uni-top">
-          <div>
-            <h3 class="uni-name">경희대 자연</h3>
-            <p class="uni-meta">600점 만점 · 2026-12-18 변표 · 과탐 과목당 +4점</p>
-          </div>
-          <span class="badge b-stable">안정</span>
-        </div>
-        <div class="uni-score">
-          <span class="k">민영 환산점수 (600점 만점)</span>
-          <span class="v">392.72</span><span class="u">점</span>
-          <span class="hint">표시된 작년 70%컷도 모두 같은 대학 환산점수(600점 만점)입니다. +·− 값은 민영 환산점수 − 작년 70%컷 환산점수.</span>
-        </div>
-        <div class="cutlist">
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">신소재공학과 <span class="sub">작년 70%컷 환산점수</span></span><span class="val">388.07점<span class="d plus">+4.65점</span></span></div>
-            <div class="meter" role="img" aria-label="환산점수 600점 만점, 380점부터 395점까지 확대 눈금. 민영 환산점수 392.72점, 작년 70%컷 환산점수 388.07점.">
-              <div class="meter-track"><span class="meter-cut" style="width:53.8%"></span><span class="meter-me" style="left:84.8%"></span></div>
-              <div class="meter-scale"><span>380점</span><span>395점</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">화학공학과 <span class="sub">작년 70%컷 환산점수</span></span><span class="val">388.17점<span class="d plus">+4.55점</span></span></div>
-            <div class="meter" role="img" aria-label="환산점수 600점 만점, 380점부터 395점까지 확대 눈금. 민영 환산점수 392.72점, 작년 70%컷 환산점수 388.17점.">
-              <div class="meter-track"><span class="meter-cut" style="width:54.5%"></span><span class="meter-me" style="left:84.8%"></span></div>
-              <div class="meter-scale"><span>380점</span><span>395점</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">융합바이오·신소재 <span class="sub">작년 70%컷 환산점수</span></span><span class="val">386.07점<span class="d plus">+6.65점</span></span></div>
-            <div class="meter" role="img" aria-label="환산점수 600점 만점, 380점부터 395점까지 확대 눈금. 민영 환산점수 392.72점, 작년 70%컷 환산점수 386.07점.">
-              <div class="meter-track"><span class="meter-cut" style="width:40.5%"></span><span class="meter-me" style="left:84.8%"></span></div>
-              <div class="meter-scale"><span>380점</span><span>395점</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">가군 화학과 <span class="sub">작년 70%컷 환산점수</span></span><span class="val">389.81점<span class="d plus">+2.91점</span></span></div>
-            <div class="meter" role="img" aria-label="환산점수 600점 만점, 380점부터 395점까지 확대 눈금. 민영 환산점수 392.72점, 작년 70%컷 환산점수 389.81점.">
-              <div class="meter-track"><span class="meter-cut" style="width:65.4%"></span><span class="meter-me" style="left:84.8%"></span></div>
-              <div class="meter-scale"><span>380점</span><span>395점</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="verdict">
-          <span class="badge b-stable">안정</span>
-          <span class="txt">든든한 마지노선</span>
-        </div>
-      </article>
-
-      <!-- 연세대 -->
-      <article class="uni">
-        <div class="uni-top">
-          <div>
-            <h3 class="uni-name">연세대(서울) 유형Ⅱ 자연</h3>
-            <p class="uni-meta">950점 만점 · 2026-12-16 변표 · 과탐 +3%</p>
-          </div>
-          <span class="badge b-reach">완전 상향</span>
-        </div>
-        <div class="uni-score">
-          <span class="k">민영 환산점수 (950점 만점)</span>
-          <span class="v">653.27</span><span class="u">점</span>
-          <span class="hint">표시된 작년 70%컷도 모두 같은 대학 환산점수(950점 만점)입니다. +·− 값은 민영 환산점수 − 작년 70%컷 환산점수.</span>
-        </div>
-        <div class="cutlist">
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">화공생명공학부 <span class="sub">작년 70%컷 환산점수</span></span><span class="val">662.26점<span class="d minus">−8.99점</span></span></div>
-            <div class="meter" role="img" aria-label="환산점수 950점 만점, 650점부터 670점까지 확대 눈금. 민영 환산점수 653.27점, 작년 70%컷 환산점수 662.26점.">
-              <div class="meter-track"><span class="meter-cut" style="width:61.3%"></span><span class="meter-me" style="left:16.4%"></span></div>
-              <div class="meter-scale"><span>650점</span><span>670점</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">진리자유학부(자연) <span class="sub">작년 70%컷 환산점수</span></span><span class="val">663.19점<span class="d minus">−9.92점</span></span></div>
-            <div class="meter" role="img" aria-label="환산점수 950점 만점, 650점부터 670점까지 확대 눈금. 민영 환산점수 653.27점, 작년 70%컷 환산점수 663.19점.">
-              <div class="meter-track"><span class="meter-cut" style="width:66.0%"></span><span class="meter-me" style="left:16.4%"></span></div>
-              <div class="meter-scale"><span>650점</span><span>670점</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">수학과 <span class="sub">작년 70%컷 환산점수</span></span><span class="val">658.91점<span class="d minus">−5.64점</span></span></div>
-            <div class="meter" role="img" aria-label="환산점수 950점 만점, 650점부터 670점까지 확대 눈금. 민영 환산점수 653.27점, 작년 70%컷 환산점수 658.91점.">
-              <div class="meter-track"><span class="meter-cut" style="width:44.6%"></span><span class="meter-me" style="left:16.4%"></span></div>
-              <div class="meter-scale"><span>650점</span><span>670점</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">물리학과 <span class="sub">작년 70%컷 환산점수</span></span><span class="val">657.66점<span class="d minus">−4.39점</span></span></div>
-            <div class="meter" role="img" aria-label="환산점수 950점 만점, 650점부터 670점까지 확대 눈금. 민영 환산점수 653.27점, 작년 70%컷 환산점수 657.66점.">
-              <div class="meter-track"><span class="meter-cut" style="width:38.3%"></span><span class="meter-me" style="left:16.4%"></span></div>
-              <div class="meter-scale"><span>650점</span><span>670점</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="verdict">
-          <span class="badge b-reach">완전 상향</span>
-          <span class="txt">영어 1등급·과탐 +3%가 붙어도 작년 70%컷 환산점수 대비 약 4~10점 낮음 · 도전 카드</span>
-        </div>
-      </article>
-
-      <!-- 한양대 -->
-      <article class="uni">
-        <div class="uni-top">
-          <div>
-            <h3 class="uni-name">한양대(서울) 자연</h3>
-            <p class="uni-meta">수능 900점 만점 + 학생부종합평가 100점 · 2026-12-24 변표</p>
-          </div>
-          <span class="badge b-fit">적정~소신</span>
-        </div>
-        <div class="scores2">
-          <div class="scorebox">
-            <span class="k">가군 화학과 · 과탐 +1%</span>
-            <span class="v">841.43<span class="u">점</span></span>
-            <span class="cap">수능 환산점수 (수능 900점 만점)</span>
-          </div>
-          <div class="scorebox">
-            <span class="k">나군 신소재·화공·생명 등 · 과탐 +3%</span>
-            <span class="v">841.37<span class="u">점</span></span>
-            <span class="cap">수능 환산점수 (수능 900점 만점)</span>
-          </div>
-        </div>
-        <p class="uni-note muted">학생부종합평가 100점은 따로 더해집니다. 아래 컷은 수능 환산점수가 아닌 <b>평균 백분위</b>(국·수·탐 백분위 평균) 기준입니다.</p>
-        <div class="cutlist one">
-          <div class="cut-row ref">
-            <div class="cut-line"><span class="n">민영 평균 백분위 (국·수·탐 백분위 평균)</span><span class="val">92.3%</span></div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">신소재공학부 <span class="sub">작년 70%컷 평균 백분위 · 추가합격 63명</span></span><span class="val">92.0%</span></div>
-            <div class="meter" role="img" aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 92.0%.">
-              <div class="meter-track"><span class="meter-cut" style="width:20%"></span><span class="meter-me" style="left:26%"></span></div>
-              <div class="meter-scale"><span>91%</span><span>96%</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">바이오메디컬공학 <span class="sub">작년 70%컷 평균 백분위</span></span><span class="val">92.7%</span></div>
-            <div class="meter" role="img" aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 92.7%.">
-              <div class="meter-track"><span class="meter-cut" style="width:34%"></span><span class="meter-me" style="left:26%"></span></div>
-              <div class="meter-scale"><span>91%</span><span>96%</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">화학과 <span class="sub">작년 70%컷 평균 백분위</span></span><span class="val">92.9%</span></div>
-            <div class="meter" role="img" aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 92.9%.">
-              <div class="meter-track"><span class="meter-cut" style="width:38%"></span><span class="meter-me" style="left:26%"></span></div>
-              <div class="meter-scale"><span>91%</span><span>96%</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">생명공학과 <span class="sub">작년 70%컷 평균 백분위</span></span><span class="val">94.3%</span></div>
-            <div class="meter" role="img" aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 94.3%.">
-              <div class="meter-track"><span class="meter-cut" style="width:66%"></span><span class="meter-me" style="left:26%"></span></div>
-              <div class="meter-scale"><span>91%</span><span>96%</span></div>
-            </div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">화학공학과 <span class="sub">작년 70%컷 평균 백분위</span></span><span class="val">95.5%</span></div>
-            <div class="meter" role="img" aria-label="평균 백분위 91%부터 96%까지 확대 눈금. 민영 평균 백분위 92.3%, 작년 70%컷 평균 백분위 95.5%.">
-              <div class="meter-track"><span class="meter-cut" style="width:90%"></span><span class="meter-me" style="left:26%"></span></div>
-              <div class="meter-scale"><span>91%</span><span>96%</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="uni-note muted">평균 백분위는 가산점·학생부 평가를 반영하기 전 단순 평균이라 대략적인 방향으로만 봅니다.</p>
-        <div class="verdict">
-          <span class="badge b-fit">적정~소신</span>
-          <span class="txt">신소재·바이오메디컬</span>
-          <span class="badge b-up">상향</span>
-          <span class="txt">화공·생명공 도전</span>
-        </div>
-      </article>
-
-      <!-- 성균관대 -->
-      <article class="uni">
-        <div class="uni-top">
-          <div>
-            <h3 class="uni-name">성균관대</h3>
-            <p class="uni-meta">2026-12-28 변표 · 2027 반영방식 전면 개편</p>
-          </div>
-          <span class="badge b-bold">소신</span>
-        </div>
-        <div class="notice">작년 70%컷 환산점수와 직접 비교 불가 — 2027학년도 반영방식이 전면 개편됐습니다.</div>
-
-        <p class="subhead">가군 · 자연과학계열</p>
-        <div class="chips">
-          <span class="rc">국어 15%</span>
-          <span class="rc hl">수학/탐구 우수 영역 순 40% / 30%</span>
-          <span class="rc">영어 15% (128.5점)</span>
-          <span class="rc">과탐 +3%</span>
-        </div>
-        <p class="uni-note">과탐 평균 백분위 97% → 탐구 40% 적용. 1학년 공통 기초수업 후 2학년 진입 시 생명과학·화학·수학·물리 중 전공을 고르는 묶음 입학입니다.</p>
-
-        <p class="subhead">다군 · 배터리 · 글로벌바이오메디컬 · 에너지 · 양자정보</p>
-        <div class="chips">
-          <span class="rc hl">탐구 잘 본 1과목 (생1 백분위 99% → 가산 포함 환산점수 70.49점)</span>
-          <span class="rc">국어·수학 중 35% / 30%</span>
-          <span class="rc">영어 10%</span>
-        </div>
-        <div class="verdict">
-          <span class="badge b-bold">소신</span>
-          <span class="txt">성적표 강점을 가장 크게 살리는 최우선 상위권 카드</span>
-        </div>
-      </article>
-
-      <!-- 중앙대 -->
-      <article class="uni">
-        <div class="uni-top">
-          <div>
-            <h3 class="uni-name">중앙대 화학공학과</h3>
-            <p class="uni-meta">가군 · 2026-12-21 변표 · 수능 90% + 출결 10%</p>
-          </div>
-          <span class="badge b-bold">소신</span>
-        </div>
-        <div class="chips">
-          <span class="rc">국어 30%</span>
-          <span class="rc">수학 35%</span>
-          <span class="rc">탐구 35%</span>
-          <span class="rc hl">과탐 과목별 +5% 가산</span>
-        </div>
-        <div class="cutlist one">
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">작년 70%컷 평균 백분위 <span class="sub">추가합격 31명</span></span><span class="val">92.5~93.0%</span></div>
-          </div>
-        </div>
-        <div class="verdict">
-          <span class="badge b-bold">소신</span>
-          <span class="txt">정통 화공 간판이 필요하면 성균관대 자연과학계열과 비교</span>
-        </div>
-      </article>
-
-      <!-- 서강대 -->
-      <article class="uni">
-        <div class="uni-top">
-          <div>
-            <h3 class="uni-name">서강대 화공생명공학과</h3>
-            <p class="uni-meta">나군 · A형</p>
-          </div>
-          <span class="badge b-no">비추천</span>
-        </div>
-        <div class="chips">
-          <span class="rc">국어 36.7%</span>
-          <span class="rc">수학 43.3%</span>
-          <span class="rc">탐구 20%</span>
-        </div>
-        <div class="cutlist one">
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">작년 70%컷 평균 백분위</span><span class="val">93.8~94.0%</span></div>
-          </div>
-        </div>
-        <div class="verdict">
-          <span class="badge b-no">비추천</span>
-          <span class="txt">국어·수학 비중이 커서 민영 성적표에 불리</span>
-        </div>
-      </article>
-
-      <!-- 고려대 / 서울대 -->
-      <article class="uni">
-        <div class="uni-top">
-          <div>
-            <h3 class="uni-name">고려대(가군) · 서울대(나군)</h3>
-            <p class="uni-meta">현실적으로 많이 높음</p>
-          </div>
-          <span class="badge b-up">상향</span>
-        </div>
-        <div class="cutlist">
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">고려대 자연 끝자락 <span class="sub">작년 70%컷 평균 백분위</span></span><span class="val">94%</span></div>
-          </div>
-          <div class="cut-row">
-            <div class="cut-line"><span class="n">서울대 농생대 끝자락 <span class="sub">작년 70%컷 평균 백분위</span></span><span class="val">94~96%</span></div>
-          </div>
-        </div>
-        <p class="uni-note">고려대는 국어 31.3% 반영. 서울대는 국어 33.3% + 2단계 교과평가 20% 반영이며, 나군이라 경희대와 겹칩니다.</p>
-        <div class="verdict">
-          <span class="badge b-up">상향</span>
-          <span class="txt">현실적으로 많이 높음 · 서울대는 나군이라 경희대와 겹침</span>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 03 비교표 -->
+    <!-- 03 비교표 -->
   <section class="card" id="table" aria-labelledby="h-table">
     <div class="sec-head"><span class="sec-no">03</span><h2 id="h-table">전체 비교표</h2></div>
-    <p class="sec-desc">작년 70%컷은 대학마다 <b>환산점수</b>(600점·950점 만점) 또는 <b>평균 백분위</b>(국·수·탐 백분위 평균) 기준이라, 칸마다 어떤 숫자인지 함께 적었습니다.</p>
+    <p class="sec-desc">작년 <span class="nb">70%컷</span>은 대학마다 <b>환산점수</b>(600점·950점 만점) 또는 <b>평균 백분위</b>(국·수·탐 백분위 평균) 기준이라, 칸마다 어떤 숫자인지 함께 적었습니다.</p>
     <div class="sec-body">
+      <p class="legend-bar" role="note" aria-label="판단 표시 읽는 법"><span class="lb"><span class="badge b-stable">안정</span>여유</span> <span class="sep">·</span> <span class="lb"><span class="badge b-fit">적정~소신</span>해 볼 만함</span> <span class="sep">·</span> <span class="lb"><span class="badge b-bold">소신</span>다소 도전</span> <span class="sep">·</span> <span class="lb"><span class="badge b-up">상향</span>기대 낮음</span> <span class="sep">·</span> <span class="lb"><span class="badge b-reach">완전 상향</span>차이 큼</span> <span class="sep">·</span> <span class="lb"><span class="badge b-no">비추천</span>반영방식상 손해</span></p>
 
-      <div class="legend" role="note" aria-label="판단 표시 읽는 법">
-        <p class="legend-title">판단 표시 읽는 법</p>
-        <ul class="legend-list">
-          <li><span class="badge b-stable">안정</span> 작년 컷보다 여유</li>
-          <li><span class="badge b-fit">적정~소신</span> 작년 컷과 비슷하거나 조금 아래 · 해 볼 만함</li>
-          <li><span class="badge b-bold">소신</span> 다소 도전</li>
-          <li><span class="badge b-up">상향</span> 합격 기대가 낮은 도전</li>
-          <li><span class="badge b-reach">완전 상향</span> 작년 컷과 차이가 커 기대가 낮은 도전</li>
-          <li><span class="badge b-no">비추천</span> 반영방식상 손해</li>
-        </ul>
-        <p class="legend-note"><b>환산점수</b>는 대학마다 만점이 달라(600점·950점) 다른 학교의 환산점수끼리 직접 비교하지 않고 같은 학교의 작년 70%컷과만 비교합니다. <b>평균 백분위</b>는 국·수·탐 백분위 평균(민영 92.3%)으로, 학교끼리 대략적인 높낮이를 볼 때만 참고합니다.</p>
+      <div class="cmp-head" aria-hidden="true">
+        <span>대학 · 학과</span>
+        <span>작년 <span class="nb">70%컷</span></span>
+        <span>반영 핵심</span>
+        <span>판단</span>
       </div>
-
-      <table class="cmp" style="margin-top:14px">
-        <thead>
-          <tr>
-            <th scope="col">대학 · 학과 (모집군)</th>
-            <th scope="col">작년 70%컷<br>(환산점수 또는 평균 백분위)</th>
-            <th scope="col">반영 핵심</th>
-            <th scope="col">판단</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">경희대</span> <span class="dept">신소재공학과</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">환산점수 388.07점<span class="cutsub">600점 만점 · 작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">자연 600점 만점 · 과탐 과목당 +4점</td>
-            <td class="verdict" data-label="판단"><span class="badge b-stable">안정</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">경희대</span> <span class="dept">화학공학과</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">환산점수 388.17점<span class="cutsub">600점 만점 · 작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">자연 600점 만점 · 과탐 과목당 +4점</td>
-            <td class="verdict" data-label="판단"><span class="badge b-stable">안정</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">경희대</span> <span class="dept">융합바이오·신소재</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">환산점수 386.07점<span class="cutsub">600점 만점 · 작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">자연 600점 만점 · 과탐 과목당 +4점</td>
-            <td class="verdict" data-label="판단"><span class="badge b-stable">안정</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">경희대</span> <span class="dept">화학과</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">환산점수 389.81점<span class="cutsub">600점 만점 · 작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">자연 600점 만점 · 과탐 과목당 +4점</td>
-            <td class="verdict" data-label="판단"><span class="badge b-stable">안정</span></td>
-          </tr>
-
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">연세대</span> <span class="dept">화공생명공학부</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">환산점수 662.26점<span class="cutsub">950점 만점 · 작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">유형Ⅱ 자연 · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-reach">완전 상향</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">연세대</span> <span class="dept">진리자유학부(자연)</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">환산점수 663.19점<span class="cutsub">950점 만점 · 작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">유형Ⅱ 자연 · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-reach">완전 상향</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">연세대</span> <span class="dept">수학과</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">환산점수 658.91점<span class="cutsub">950점 만점 · 작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">유형Ⅱ 자연 · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-reach">완전 상향</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">연세대</span> <span class="dept">물리학과</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">환산점수 657.66점<span class="cutsub">950점 만점 · 작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">유형Ⅱ 자연 · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-reach">완전 상향</span></td>
-          </tr>
-
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">한양대</span> <span class="dept">신소재공학부</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 92.0%<span class="cutsub">작년 70%컷 · 추가합격 63명</span></td>
-            <td class="core" data-label="반영 핵심">수능 900점 만점 + 학생부종합 100점 · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-fit">적정~소신</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">한양대</span> <span class="dept">바이오메디컬공학</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 92.7%<span class="cutsub">작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">수능 900점 만점 + 학생부종합 100점 · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-fit">적정~소신</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">한양대</span> <span class="dept">화학과</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 92.9%<span class="cutsub">작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">수능 900점 만점 + 학생부종합 100점 · 과탐 +1%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-bold">소신</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">한양대</span> <span class="dept">생명공학과</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 94.3%<span class="cutsub">작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">수능 900점 만점 + 학생부종합 100점 · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-up">상향</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">한양대</span> <span class="dept">화학공학과</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 95.5%<span class="cutsub">작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">수능 900점 만점 + 학생부종합 100점 · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-up">상향</span></td>
-          </tr>
-
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">성균관대</span> <span class="dept">자연과학계열</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">비교 불가<span class="cutsub">2027 반영방식 전면 개편</span></td>
-            <td class="core" data-label="반영 핵심">국어 15% · 수학/탐구(우수 영역 순) 40/30% · 영어 15% · 과탐 +3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-bold">소신</span><span class="vnote">최우선 카드</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">성균관대</span> <span class="dept">배터리·글로벌바이오메디컬·에너지·양자정보</span><span class="g">다군</span></td>
-            <td class="cut" data-label="작년 70%컷">비교 불가<span class="cutsub">2027 반영방식 전면 개편</span></td>
-            <td class="core" data-label="반영 핵심">탐구 잘 본 1과목 (생1 백분위 99% → 가산 포함 환산점수 70.49점) · 국어·수학 35/30% · 영어 10%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-bold">소신</span><span class="vnote">다군 카드</span></td>
-          </tr>
-
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">중앙대</span> <span class="dept">화학공학과</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 92.5~93.0%<span class="cutsub">작년 70%컷 · 추가합격 31명</span></td>
-            <td class="core" data-label="반영 핵심">국어 30% · 수학 35% · 탐구 35% · 과탐 과목별 +5% · 수능 90% + 출결 10%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-bold">소신</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">서강대</span> <span class="dept">화공생명공학과</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 93.8~94.0%<span class="cutsub">작년 70%컷</span></td>
-            <td class="core" data-label="반영 핵심">A형 국어 36.7% · 수학 43.3% · 탐구 20%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-no">비추천</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">고려대</span> <span class="dept">자연계</span><span class="g">가군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 94%<span class="cutsub">작년 70%컷 · 자연 끝자락</span></td>
-            <td class="core" data-label="반영 핵심">국어 31.3%</td>
-            <td class="verdict" data-label="판단"><span class="badge b-up">상향</span></td>
-          </tr>
-          <tr>
-            <td class="uni" data-label="대학·학과"><span class="u">서울대</span> <span class="dept">농업생명과학대학</span><span class="g">나군</span></td>
-            <td class="cut" data-label="작년 70%컷">평균 백분위 94~96%<span class="cutsub">작년 70%컷 · 농생대 끝자락</span></td>
-            <td class="core" data-label="반영 핵심">국어 33.3% + 2단계 교과평가 20% · 나군이라 경희대와 겹침</td>
-            <td class="verdict" data-label="판단"><span class="badge b-up">상향</span></td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="tbl-legend">판단은 작년 70%컷과 2027 변환표준점수 환산 결과를 견줘 본 방향입니다. 안정 · 적정~소신 · 소신 · 상향 · 완전 상향 · 비추천 순으로 어려워집니다.</p>
+      <ul class="cmp">
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">경희대</span> <span class="cr-dept">신소재공학과</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">자연 600점 만점 · 과탐 과목당 +4점</span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">환산점수</span> <b>388.07점</b></span>
+            <span class="cr-cutsub">600점 만점</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-stable">안정</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">경희대</span> <span class="cr-dept">화학공학과</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">자연 600점 만점 · 과탐 과목당 +4점</span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">환산점수</span> <b>388.17점</b></span>
+            <span class="cr-cutsub">600점 만점</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-stable">안정</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">경희대</span> <span class="cr-dept">융합바이오·<wbr>신소재</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">자연 600점 만점 · 과탐 과목당 +4점</span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">환산점수</span> <b>386.07점</b></span>
+            <span class="cr-cutsub">600점 만점</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-stable">안정</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">경희대</span> <span class="cr-dept">화학과</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">자연 600점 만점 · 과탐 과목당 +4점</span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">환산점수</span> <b>389.81점</b></span>
+            <span class="cr-cutsub">600점 만점</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-stable">안정</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">연세대</span> <span class="cr-dept">화공생명공학부</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">유형Ⅱ 자연 · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">환산점수</span> <b>662.26점</b></span>
+            <span class="cr-cutsub">950점 만점</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-reach">완전 상향</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">연세대</span> <span class="cr-dept">진리자유학부(자연)</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">유형Ⅱ 자연 · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">환산점수</span> <b>663.19점</b></span>
+            <span class="cr-cutsub">950점 만점</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-reach">완전 상향</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">연세대</span> <span class="cr-dept">수학과</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">유형Ⅱ 자연 · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">환산점수</span> <b>658.91점</b></span>
+            <span class="cr-cutsub">950점 만점</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-reach">완전 상향</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">연세대</span> <span class="cr-dept">물리학과</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">유형Ⅱ 자연 · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">환산점수</span> <b>657.66점</b></span>
+            <span class="cr-cutsub">950점 만점</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-reach">완전 상향</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">한양대</span> <span class="cr-dept">신소재공학부</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">수능 900점 만점 + 학생부종합 100점 · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>92.0%</b></span>
+            <span class="cr-cutsub">추가합격 63명</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-fit">적정~소신</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">한양대</span> <span class="cr-dept">바이오메디컬공학</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">수능 900점 만점 + 학생부종합 100점 · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>92.7%</b></span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-fit">적정~소신</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">한양대</span> <span class="cr-dept">화학과</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">수능 900점 만점 + 학생부종합 100점 · <span class="nb">과탐 +1%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>92.9%</b></span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-bold">소신</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">한양대</span> <span class="cr-dept">생명공학과</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">수능 900점 만점 + 학생부종합 100점 · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>94.3%</b></span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-up">상향</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">한양대</span> <span class="cr-dept">화학공학과</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">수능 900점 만점 + 학생부종합 100점 · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>95.5%</b></span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-up">상향</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">성균관대</span> <span class="cr-dept">자연과학계열</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">국어 15% · 수학/탐구(우수 영역 순) 40/30% · 영어 15% · <span class="nb">과탐 +3%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval na"><b>비교 불가</b></span>
+            <span class="cr-cutsub">2027 반영방식 전면 개편</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-bold">소신</span><span class="vnote">최우선 카드</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">성균관대</span> <span class="cr-dept">배터리·<wbr>글로벌바이오메디컬·<wbr>에너지·<wbr>양자정보</span></div>
+          <div class="cr-meta"><span class="cr-group">다군</span><span class="cr-meta-text">탐구 잘 본 1과목 (생1 백분위 99% → 가산 포함 환산점수 70.49점) · 국어·수학 35/30% · 영어 10%</span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval na"><b>비교 불가</b></span>
+            <span class="cr-cutsub">2027 반영방식 전면 개편</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-bold">소신</span><span class="vnote">다군 카드</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">중앙대</span> <span class="cr-dept">화학공학과</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">국어 30% · 수학 35% · 탐구 35% · 과탐 과목별 +5% · <span class="nb">수능 90% + 출결 10%</span></span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>92.5~93.0%</b></span>
+            <span class="cr-cutsub">추가합격 31명</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-bold">소신</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">서강대</span> <span class="cr-dept">화공생명공학과</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">A형 국어 36.7% · 수학 43.3% · 탐구 20%</span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>93.8~94.0%</b></span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-no">비추천</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">고려대</span> <span class="cr-dept">자연계</span></div>
+          <div class="cr-meta"><span class="cr-group">가군</span><span class="cr-meta-text">국어 31.3%</span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>94%</b></span>
+            <span class="cr-cutsub">자연 끝자락</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-up">상향</span></div>
+        </li>
+        <li class="cmp-row">
+          <div class="cr-name"><span class="cr-uni">서울대</span> <span class="cr-dept">농업생명과학대학</span></div>
+          <div class="cr-meta"><span class="cr-group">나군</span><span class="cr-meta-text">국어 33.3% + 2단계 교과평가 20% · 나군이라 경희대와 겹침</span></div>
+          <div class="cr-cut">
+            <span class="cr-cutlabel">작년 <span class="nb">70%컷</span></span>
+            <span class="cr-cutval"><span class="k">평균 백분위</span> <b>94~96%</b></span>
+            <span class="cr-cutsub">농생대 끝자락</span>
+          </div>
+          <div class="cr-verdict"><span class="badge b-up">상향</span></div>
+        </li>
+      </ul>
+      <p class="tbl-legend">판단은 작년 <span class="nb">70%컷</span>과 2027 변환표준점수 환산 결과를 견줘 본 방향입니다. 안정 · 적정~소신 · 소신 · 상향 · 완전 상향 · 비추천 순으로 어려워집니다.</p>
     </div>
   </section>
 
   <!-- 04 추천 조합 -->
-  <section class="card" id="combos" aria-labelledby="h-combos">
-    <div class="sec-head"><span class="sec-no">04</span><h2 id="h-combos">최종 추천 3장 조합</h2></div>
-    <p class="sec-desc">전제: 경희대 = 마지노선. 조합을 눌러 가군·나군·다군을 바꿔 볼 수 있습니다.</p>
-    <div class="sec-body">
-
-      <div class="legend" role="note" aria-label="판단 표시 읽는 법">
-        <p class="legend-title">표시 읽는 법</p>
-        <ul class="legend-list">
-          <li><span class="badge b-stable">안정</span> 작년 컷보다 여유</li>
-          <li><span class="badge b-fit">적정~소신</span> 작년 컷과 비슷하거나 조금 아래 · 해 볼 만함</li>
-          <li><span class="badge b-bold">소신</span> 다소 도전</li>
-          <li><span class="badge b-up">상향</span> 합격 기대가 낮은 도전</li>
-          <li><span class="badge b-reach">완전 상향</span> 작년 컷과 차이가 커 기대가 낮은 도전</li>
-          <li><span class="badge b-no">비추천</span> 반영방식상 손해</li>
-        </ul>
-        <p class="legend-note">점수는 모두 <b>환산점수(대학별 만점)</b> 또는 <b>평균 백분위(국·수·탐 백분위 평균)</b> 중 어느 쪽인지 함께 적었습니다. 환산점수는 같은 대학의 작년 70%컷과만 비교합니다.</p>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="추천 조합 선택" style="margin-top:14px">
-        <button type="button" class="tab" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" tabindex="0" data-combo="a">조합 A<small>간판 극대화</small></button>
-        <button type="button" class="tab" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1" data-combo="b">조합 B<small>정통 공대 직진</small></button>
-        <button type="button" class="tab" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1" data-combo="c">조합 C<small>서연고 1장 도전</small></button>
-      </div>
-
-      <div class="panel active" id="panel-a" role="tabpanel" aria-labelledby="tab-a">
-        <p class="combo-title">간판 극대화 <span class="rec-tag">추천</span></p>
-        <p class="combo-desc">성균관대 카드 두 장으로 상위권 간판과 경희대 마지노선을 함께 잡는 조합.</p>
-        <ol class="slots">
-          <li class="slot g1">
-            <span class="slot-g">가군</span>
-            <div>
-              <p class="slot-u">성균관대 자연과학계열</p>
-              <p class="slot-d"><span class="badge b-bold">소신</span>국어 15% · 탐구 40% 반영으로 성적표 강점을 가장 크게 살리는 최우선 카드 (2027 개편으로 작년 환산점수 비교 불가)</p>
-            </div>
-          </li>
-          <li class="slot g2">
-            <span class="slot-g">나군</span>
-            <div>
-              <p class="slot-u">경희대 신소재 / 화학공학 / 융합바이오·신소재</p>
-              <p class="slot-d"><span class="badge b-stable">안정</span>민영 환산점수 392.72점(600점 만점) · 작년 70%컷 환산점수보다 +2.9~6.7점 · 든든한 마지노선</p>
-            </div>
-          </li>
-          <li class="slot g3">
-            <span class="slot-g">다군</span>
-            <div>
-              <p class="slot-u">성균관대 배터리 / 글로벌바이오메디컬 / 에너지</p>
-              <p class="slot-d"><span class="badge b-bold">소신</span>탐구 잘 본 1과목(생1 백분위 99%) 반영 · 생명과학·바이오 계열에 강한 카드</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>
-        <p class="combo-title">정통 공대 직진</p>
-        <p class="combo-desc">화학공학 트랙을 가군부터 다군까지 한 줄로 잇는 조합.</p>
-        <ol class="slots">
-          <li class="slot g1">
-            <span class="slot-g">가군</span>
-            <div>
-              <p class="slot-u">중앙대 화학공학과 <span style="font-weight:700;color:var(--muted)">또는</span> 한양대 화학과</p>
-              <p class="slot-d"><span class="badge b-bold">소신</span>중앙대 화학공학과: 과탐 +5% 가산 · 작년 70%컷 평균 백분위 92.5~93.0% / 한양대 화학과: 과탐 +1% · 작년 70%컷 평균 백분위 92.9% · 민영 평균 백분위 92.3%</p>
-            </div>
-          </li>
-          <li class="slot g2">
-            <span class="slot-g">나군</span>
-            <div>
-              <p class="slot-u">경희대 신소재 / 화학공학 / 융합바이오·신소재</p>
-              <p class="slot-d"><span class="badge b-stable">안정</span>민영 환산점수 392.72점(600점 만점) · 작년 70%컷 환산점수보다 +2.9~6.7점 · 든든한 마지노선</p>
-            </div>
-          </li>
-          <li class="slot g3">
-            <span class="slot-g">다군</span>
-            <div>
-              <p class="slot-u">성균관대 배터리 / 글로벌바이오메디컬 / 에너지</p>
-              <p class="slot-d"><span class="badge b-bold">소신</span>탐구 잘 본 1과목(생1 백분위 99%) 반영 · 생명과학·바이오 계열에 강한 카드</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" hidden>
-        <p class="combo-title">서연고 1장 도전</p>
-        <p class="combo-desc">연세대 한 장을 도전으로 얹고, 경희대·성균관대로 하방을 받치는 조합.</p>
-        <ol class="slots">
-          <li class="slot g1">
-            <span class="slot-g">가군</span>
-            <div>
-              <p class="slot-u">연세대 화공생명 / 진리자유(자연) / 수학과</p>
-              <p class="slot-d"><span class="badge b-reach">완전 상향</span>민영 환산점수 653.27점(950점 만점) · 작년 70%컷 환산점수보다 약 4~10점 낮음 · 도전 카드</p>
-            </div>
-          </li>
-          <li class="slot g2">
-            <span class="slot-g">나군</span>
-            <div>
-              <p class="slot-u">경희대 신소재 / 화학공학 / 융합바이오·신소재</p>
-              <p class="slot-d"><span class="badge b-stable">안정</span>민영 환산점수 392.72점(600점 만점) · 작년 70%컷 환산점수보다 +2.9~6.7점 · 든든한 마지노선</p>
-            </div>
-          </li>
-          <li class="slot g3">
-            <span class="slot-g">다군</span>
-            <div>
-              <p class="slot-u">성균관대 배터리 / 글로벌바이오메디컬 / 에너지</p>
-              <p class="slot-d"><span class="badge b-bold">소신</span>탐구 잘 본 1과목(생1 백분위 99%) 반영 · 생명과학·바이오 계열에 강한 카드</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="note">
-        <h3>꼭 확인 — 한양대와의 군 겹침</h3>
-        <p>한양대 신소재·화공·생명공학은 <strong>나군</strong>이라 경희대 공대와 겹칩니다. 나군에 한양대를 쓰려면 마지노선을 <strong>가군 경희대 화학과</strong>(작년 70%컷 환산점수 389.81점 / 민영 환산점수 392.72점, 600점 만점)로 옮겨야 합니다.</p>
-        <p>정시는 학과마다 군이 달라 같은 한양대도 가군(화학과) + 나군(신소재 등) 동시 지원이 가능합니다.</p>
-      </div>
-    </div>
-  </section>
+<section aria-labelledby="h-combos" class="card" id="combos">
+<div class="sec-head"><span class="sec-no">04</span><h2 id="h-combos">최종 추천 3장 조합</h2></div>
+<p class="sec-desc">전제: 경희대 = 마지노선. 조합을 눌러 가군·나군·다군을 바꿔 볼 수 있습니다.</p>
+<div class="sec-body">
+<p class="legend-bar" role="note" aria-label="판단 표시 읽는 법"><span class="lb"><span class="badge b-stable">안정</span>여유</span> <span class="sep">·</span> <span class="lb"><span class="badge b-fit">적정~소신</span>해 볼 만함</span> <span class="sep">·</span> <span class="lb"><span class="badge b-bold">소신</span>다소 도전</span> <span class="sep">·</span> <span class="lb"><span class="badge b-up">상향</span>기대 낮음</span> <span class="sep">·</span> <span class="lb"><span class="badge b-reach">완전 상향</span>차이 큼</span> <span class="sep">·</span> <span class="lb"><span class="badge b-no">비추천</span>반영방식상 손해</span> <span class="legend-extra">점수는 환산점수(대학별 만점) 또는 평균 백분위(국·수·탐 백분위 평균) 기준이며, 환산점수는 같은 대학의 작년 <span class="nb">70%컷</span>과만 비교합니다.</span></p>
+<div aria-label="추천 조합 선택" class="tabs" role="tablist">
+<button aria-controls="panel-a" aria-selected="true" class="tab" data-combo="a" id="tab-a" role="tab" tabindex="0" type="button">조합 A<small>간판 극대화</small></button>
+<button aria-controls="panel-b" aria-selected="false" class="tab" data-combo="b" id="tab-b" role="tab" tabindex="-1" type="button">조합 B<small>정통 공대 직진</small></button>
+<button aria-controls="panel-c" aria-selected="false" class="tab" data-combo="c" id="tab-c" role="tab" tabindex="-1" type="button">조합 C<small>서연고 1장 도전</small></button>
+</div>
+<div aria-labelledby="tab-a" class="panel active" id="panel-a" role="tabpanel">
+<p class="combo-title">간판 극대화 <span class="rec-tag">추천</span></p>
+<p class="combo-desc">성균관대 카드 두 장으로 상위권 간판과 경희대 마지노선을 함께 잡는 조합.</p>
+<ol class="slots">
+<li class="slot g1">
+<span class="slot-g">가군</span>
+<div>
+<p class="slot-u">성균관대 자연과학계열</p>
+<p class="slot-d"><span class="badge b-bold">소신</span>국어 15% · 탐구 40% 반영으로 성적표 강점을 가장 크게 살리는 최우선 카드 (2027 개편으로 작년 환산점수 비교 불가)</p>
+</div>
+</li>
+<li class="slot g2">
+<span class="slot-g">나군</span>
+<div>
+<p class="slot-u">경희대 신소재 / 화학공학 / 융합바이오·신소재</p>
+<p class="slot-d"><span class="badge b-stable">안정</span>민영 환산점수 392.72점(600점 만점) · 작년 <span class="nb">70%컷</span> 환산점수보다 +2.9~6.7점 · 든든한 마지노선</p>
+</div>
+</li>
+<li class="slot g3">
+<span class="slot-g">다군</span>
+<div>
+<p class="slot-u">성균관대 배터리 / 글로벌바이오메디컬 / 에너지</p>
+<p class="slot-d"><span class="badge b-bold">소신</span>탐구 잘 본 1과목(생1 백분위 99%) 반영 · 생명과학·바이오 계열에 강한 카드</p>
+</div>
+</li>
+</ol>
+</div>
+<div aria-labelledby="tab-b" class="panel" hidden="" id="panel-b" role="tabpanel">
+<p class="combo-title">정통 공대 직진</p>
+<p class="combo-desc">화학공학 트랙을 가군부터 다군까지 한 줄로 잇는 조합.</p>
+<ol class="slots">
+<li class="slot g1">
+<span class="slot-g">가군</span>
+<div>
+<p class="slot-u">중앙대 화학공학과 <span style="font-weight:700;color:var(--muted)">또는</span> 한양대 화학과</p>
+<p class="slot-d"><span class="badge b-bold">소신</span>중앙대 화학공학과: <span class="nb">과탐 +5%</span> 가산 · 작년 <span class="nb">70%컷</span> 평균 백분위 92.5~93.0% / 한양대 화학과: <span class="nb">과탐 +1%</span> · 작년 <span class="nb">70%컷</span> 평균 백분위 92.9% · 민영 평균 백분위 92.3%</p>
+</div>
+</li>
+<li class="slot g2">
+<span class="slot-g">나군</span>
+<div>
+<p class="slot-u">경희대 신소재 / 화학공학 / 융합바이오·신소재</p>
+<p class="slot-d"><span class="badge b-stable">안정</span>민영 환산점수 392.72점(600점 만점) · 작년 <span class="nb">70%컷</span> 환산점수보다 +2.9~6.7점 · 든든한 마지노선</p>
+</div>
+</li>
+<li class="slot g3">
+<span class="slot-g">다군</span>
+<div>
+<p class="slot-u">성균관대 배터리 / 글로벌바이오메디컬 / 에너지</p>
+<p class="slot-d"><span class="badge b-bold">소신</span>탐구 잘 본 1과목(생1 백분위 99%) 반영 · 생명과학·바이오 계열에 강한 카드</p>
+</div>
+</li>
+</ol>
+</div>
+<div aria-labelledby="tab-c" class="panel" hidden="" id="panel-c" role="tabpanel">
+<p class="combo-title">서연고 1장 도전</p>
+<p class="combo-desc">연세대 한 장을 도전으로 얹고, 경희대·성균관대로 하방을 받치는 조합.</p>
+<ol class="slots">
+<li class="slot g1">
+<span class="slot-g">가군</span>
+<div>
+<p class="slot-u">연세대 화공생명 / 진리자유(자연) / 수학과</p>
+<p class="slot-d"><span class="badge b-reach">완전 상향</span>민영 환산점수 653.27점(950점 만점) · 작년 <span class="nb">70%컷</span> 환산점수보다 약 4~10점 낮음 · 도전 카드</p>
+</div>
+</li>
+<li class="slot g2">
+<span class="slot-g">나군</span>
+<div>
+<p class="slot-u">경희대 신소재 / 화학공학 / 융합바이오·신소재</p>
+<p class="slot-d"><span class="badge b-stable">안정</span>민영 환산점수 392.72점(600점 만점) · 작년 <span class="nb">70%컷</span> 환산점수보다 +2.9~6.7점 · 든든한 마지노선</p>
+</div>
+</li>
+<li class="slot g3">
+<span class="slot-g">다군</span>
+<div>
+<p class="slot-u">성균관대 배터리 / 글로벌바이오메디컬 / 에너지</p>
+<p class="slot-d"><span class="badge b-bold">소신</span>탐구 잘 본 1과목(생1 백분위 99%) 반영 · 생명과학·바이오 계열에 강한 카드</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="note">
+<h3>꼭 확인 — 한양대와의 군 겹침</h3>
+<p>한양대 신소재·화공·생명공학은 <strong>나군</strong>이라 경희대 공대와 겹칩니다. 나군에 한양대를 쓰려면 마지노선을 <strong>가군 경희대 화학과</strong>(작년 <span class="nb">70%컷</span> 환산점수 389.81점 / 민영 환산점수 392.72점, 600점 만점)로 옮겨야 합니다.</p>
+<p>정시는 학과마다 군이 달라 같은 한양대도 가군(화학과) + 나군(신소재 등) 동시 지원이 가능합니다.</p>
+</div>
+</div>
+</section>
 
   <!-- 05 용어 -->
   <section class="card" id="terms" aria-labelledby="h-terms">
     <div class="sec-head"><span class="sec-no">05</span><h2 id="h-terms">용어 쉽게 보기</h2></div>
     <div class="sec-body">
       <ul class="terms">
-        <li class="term"><b>환산점수</b><span>대학마다 정한 계산식으로 내 수능 점수를 바꾼 점수. 대학마다 만점이 달라(600점·950점 등) 다른 학교와 직접 비교하면 안 되고, 같은 학교의 작년 70%컷과만 비교합니다.</span></li>
+        <li class="term"><b>환산점수</b><span>대학마다 정한 계산식으로 내 수능 점수를 바꾼 점수. 대학마다 만점이 달라(600점·950점 등) 다른 학교와 직접 비교하면 안 되고, 같은 학교의 작년 <span class="nb">70%컷</span>과만 비교합니다.</span></li>
         <li class="term"><b>평균 백분위</b><span>국·수·탐 백분위 3개의 단순 평균 (민영 92.3%). 학교끼리 대략적인 높낮이를 볼 때만 참고합니다.</span></li>
         <li class="term"><b>자연과학계열</b><span>1학년 공통 기초수업 후 2학년 때 생명과학·화학·수학·물리 중 전공을 고르는 성균관대 묶음 입학</span></li>
-        <li class="term"><b>70%컷</b><span>작년 최종 등록자 10명 중 7등 점수 (최저 합격선은 아님)</span></li>
+        <li class="term"><b><span class="nb">70%컷</span></b><span>작년 최종 등록자 10명 중 7등 점수 (최저 합격선은 아님)</span></li>
         <li class="term"><b>변환표준점수(변표)</b><span>탐구 과목 간 난이도 차이를 줄이기 위해 각 대학이 백분위를 자체 점수로 바꾼 표</span></li>
         <li class="term"><b>가군 · 나군 · 다군</b><span>원서를 넣는 세 차례의 지원 시기. 한 군에 한 모집단위씩 지원하며, 같은 대학도 학과마다 군이 다를 수 있음</span></li>
       </ul>
@@ -1643,7 +1561,7 @@
           <a class="site" href="https://www.adiga.kr" target="_blank" rel="noopener">
             <span class="site-name">대교협 어디가</span>
             <span class="site-go" aria-hidden="true">adiga.kr</span>
-            <span class="site-desc"><strong>무료 공식 포털.</strong> 대학이 공식 공개한 작년 70%컷·반영비율·환산점수 확인용.</span>
+            <span class="site-desc"><strong>무료 공식 포털.</strong> 대학이 공식 공개한 작년 <span class="nb">70%컷</span>·반영비율·환산점수 확인용.</span>
           </a>
         </li>
       </ul>
@@ -1655,7 +1573,7 @@
   <footer class="foot">
     <div class="caveat">
       <h3>자료 기준 · 참고 사항</h3>
-      <p>변환표준점수(변표)는 <strong>2026년 12월 각 대학 입학처 공지</strong>, 비교에 쓴 컷은 <strong>2026학년도 70%컷</strong> 기준입니다.</p>
+      <p>변환표준점수(변표)는 <strong>2026년 12월 각 대학 입학처 공지</strong>, 비교에 쓴 컷은 <strong>2026학년도 <span class="nb">70%컷</span></strong> 기준입니다.</p>
       <p>2026학년도 컷과 2027학년도 환산점수는 <strong>시험 난이도와 점수 분포가 해마다 달라 방향을 보는 참고용</strong>입니다. 최종 지원 전에는 2027학년도 모의 지원 데이터(어디가·진학사 등)로 합격 가능성을 한 번 더 확인한 뒤 결정하세요.</p>
     </div>
     <button type="button" class="btn-copy ghost" data-copy>
