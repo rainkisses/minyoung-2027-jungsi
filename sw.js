@@ -1,5 +1,5 @@
 /* 민영 2027 정시 지원 전략 — 간단한 오프라인 캐시 (네트워크 우선) */
-var CACHE = "minyoung-jungsi-v1";
+var CACHE = "minyoung-jungsi-v2";
 var SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./og-image.png"];
 
 self.addEventListener("install", function (event) {
