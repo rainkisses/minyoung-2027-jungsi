@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="민영 2027 정시 지원 전략">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F4E7E"/>
+      <stop offset="0.55" stop-color="#122C4A"/>
+      <stop offset="1" stop-color="#0B1C31"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.16" r="0.58">
+      <stop offset="0" stop-color="#F2B84B" stop-opacity="0.40"/>
+      <stop offset="1" stop-color="#F2B84B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <!-- cap base -->
+  <path d="M116,244 L256,304 L396,244 L396,312 Q256,392 116,312 Z" fill="#C9DDF0"/>
+  <path d="M256,304 L396,244 L396,312 Q330,350 256,364 Z" fill="#E4EFF9"/>
+  <!-- tassel -->
+  <rect x="400" y="222" width="12" height="112" rx="6" fill="#F2B84B"/>
+  <circle cx="406" cy="344" r="17" fill="#F2B84B"/>
+  <!-- mortarboard top -->
+  <polygon points="256,128 84,210 256,292 428,210" fill="#FFFFFF"/>
+  <polygon points="256,128 84,210 256,292" fill="#FFFFFF"/>
+</svg>
