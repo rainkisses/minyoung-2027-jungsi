@@ -752,6 +752,47 @@
   .ev-sub { margin-top: 4px; font-size: 13px; line-height: 1.62; color: var(--ink2); }
   .countdown { display: block; margin-top: 7px; font-size: 12.5px; font-weight: 800; color: #9E2B1C; }
 
+  /* ── 07 마지막 확인 팁 · 모의지원 사이트 ── */
+  .tip-lead {
+    padding: 14px 14px 13px;
+    border-radius: 16px;
+    background: #F4F8FD;
+    border: 1px solid #D9E7F5;
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: var(--ink2);
+  }
+  .tip-lead strong { color: var(--accent-ink); font-weight: 800; }
+  .sites { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 9px; }
+  .site {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    padding: 14px 14px 13px;
+    border-radius: 16px;
+    background: #F8FAFD;
+    border: 1px solid #E3EBF3;
+    text-decoration: none;
+    transition: border-color .15s ease, background .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .site:hover, .site:focus-visible { background: #EEF5FC; border-color: #B7D0E8; outline: none; }
+  .site-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; color: #173B61; }
+  .site-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .site-go::after { content: "↗"; font-size: 13px; line-height: 1; }
+  .site-desc { grid-column: 1 / -1; margin-top: 4px; font-size: 13px; line-height: 1.62; color: var(--ink2); }
+  .site-desc strong { font-weight: 800; color: var(--ink); }
+  .tip-close { margin-top: 12px; font-size: 12.5px; line-height: 1.68; color: var(--muted); }
+
   /* ── Footer ──────────────────────────── */
   .foot { margin-top: 16px; padding: 0 2px; }
   .caveat {
@@ -810,6 +851,8 @@
     .cutlist.one { grid-template-columns: 1fr; }
     .slot { grid-template-columns: 56px minmax(0, 1fr); padding: 15px 15px; }
     .ev { padding: 18px 18px 17px; }
+    .tip-lead { font-size: 14px; }
+    .site { padding: 15px 16px 14px; }
     .legend-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tbl-legend { font-size: 12.5px; }
   }
@@ -891,6 +934,7 @@
     <a href="#combos">추천 조합</a>
     <a href="#terms">용어</a>
     <a href="#schedule">일정</a>
+    <a href="#final-tip">모의지원 팁</a>
   </div>
 </nav>
 
@@ -1575,6 +1619,38 @@
     </div>
   </section>
 
+  <!-- 07 마지막 확인 팁 -->
+  <section class="card" id="final-tip" aria-labelledby="h-tip">
+    <div class="sec-head"><span class="sec-no">07</span><h2 id="h-tip">마지막 확인 팁 · 모의지원 사이트</h2></div>
+    <div class="sec-body">
+      <p class="tip-lead">이 페이지의 숫자는 2027 공식 변환표준점수와 작년(2026) 입시결과를 바탕으로 정리한 <strong>방향 참고선</strong>입니다. 원서 넣기 직전에는 올해 실제 지원자 표본이 모인 모의지원 사이트에서 <strong>등수와 칸수</strong>를 꼭 한 번 더 확인하세요.</p>
+      <ul class="sites" aria-label="모의지원 사이트">
+        <li>
+          <a class="site" href="https://www.jinhak.com" target="_blank" rel="noopener">
+            <span class="site-name">진학사</span>
+            <span class="site-go" aria-hidden="true">jinhak.com</span>
+            <span class="site-desc">가장 많이 쓰는 유료 합격예측 사이트. 후보 대학(성균관대·한양대·중앙대·경희대·연세대)의 <strong>실시간 등수와 칸수</strong>(예: 최초합/추합 안정권 여부)를 확인할 때 가장 실용적입니다.</span>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://www.megastudy.net" target="_blank" rel="noopener">
+            <span class="site-name">메가스터디</span>
+            <span class="site-go" aria-hidden="true">megastudy.net</span>
+            <span class="site-desc">진학사와 나란히 비교하는 보조 배치표·합격예측.</span>
+          </a>
+        </li>
+        <li>
+          <a class="site" href="https://www.adiga.kr" target="_blank" rel="noopener">
+            <span class="site-name">대교협 어디가</span>
+            <span class="site-go" aria-hidden="true">adiga.kr</span>
+            <span class="site-desc"><strong>무료 공식 포털.</strong> 대학이 공식 공개한 작년 70%컷·반영비율·환산점수 확인용.</span>
+          </a>
+        </li>
+      </ul>
+      <p class="tip-close">등수와 칸수는 원서 마감 직전까지 계속 바뀝니다. 마지막 날 한 번 더 확인하고, 가족이 함께 이야기 나눠 결정하세요. 민영의 2027 정시를 응원합니다.</p>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="foot">
     <div class="caveat">
@@ -1627,7 +1703,12 @@
     "안정 = 작년 컷보다 여유 · 적정~소신 = 해 볼 만함 · 소신 = 다소 도전 · 상향 = 합격 기대 낮은 도전 · 비추천 = 반영방식상 손해",
     "",
     "※ 환산점수 = 대학별 계산식으로 바꾼 점수(대학마다 만점 달라 같은 학교 작년 컷과만 비교) · 평균 백분위 = 국·수·탐 백분위 평균(민영 92.3%)",
-    "※ 작년 컷은 난이도·점수 분포가 달라 방향 참고용. 제출 전 2027 모의지원(어디가·진학사 등)으로 최종 확인."
+    "",
+    "■ 마지막 확인 팁 · 모의지원 사이트",
+    "· 진학사 (jinhak.com) : 가장 많이 쓰는 유료 합격예측 — 실시간 등수와 칸수(최초합/추합 안정권) 확인",
+    "· 대교협 어디가 (adiga.kr) : 무료 공식 포털 — 작년 70%컷·반영비율·환산점수 확인",
+    "· 메가스터디 (megastudy.net) : 진학사와 나란히 비교하는 보조 배치표·합격예측",
+    "※ 작년 컷은 난이도·점수 분포가 달라 방향 참고용입니다. 원서 넣기 직전에는 진학사 · 어디가에서 등수와 칸수를 꼭 한 번 더 확인하세요."
   ].join("\n");
 
   /* ── 토스트 ── */
